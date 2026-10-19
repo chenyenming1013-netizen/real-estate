@@ -3082,6 +3082,19 @@ html.lite #sharebox,html.lite .quiz .qzsay{box-shadow:none}
 #lvsel.hub.fit{display:flex;flex-direction:column}
 #lvsel.hub.fit .boardwrap{flex:1 0 auto;align-items:flex-start}
 #lvsel.hub.fit>*{flex-shrink:0}
+
+/* ===== 議價情境卡 ===== */
+.evcard{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(8,12,28,.55);animation:fadein .25s ease-out}
+.evcard .evin{width:min(620px,100%);background:#fffdf6;color:#1f2a44;border:3px solid #1f2a44;border-radius:18px;box-shadow:0 0 0 3px #ffd23f,0 18px 40px rgba(0,0,0,.45);padding:14px 16px;display:flex;flex-direction:column;gap:8px;max-height:calc(100% - 10px)}
+.evcard .evtag{align-self:flex-start;background:#1f2a44;color:#ffd23f;font-weight:900;font-size:13px;border-radius:999px;padding:3px 12px}
+.evcard .evwho{font-size:16px;line-height:1.6}.evcard .evwho b{display:block;font-size:12.5px;color:#8a6a10}
+.evcard .evq{font-weight:900;color:#d7263d;font-size:14px}
+.evcard .evopts{display:grid;gap:7px}
+.evcard .evopts button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2.5px solid #ffd23f;background:linear-gradient(180deg,#2a3358,#141b33);color:#fff;border-radius:13px;padding:8px 12px;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #b8860b}
+.evcard .evopts button:hover{transform:translateY(-2px)}.evcard .evopts button:active{transform:translateY(2px);box-shadow:0 1px 0 #b8860b}
+.evcard .evopts b{font-size:15px;color:#ffd23f}.evcard .evopts small{font-size:12.5px;opacity:.9;line-height:1.45}
+@media (max-width:700px){ .evcard{padding:8px;align-items:flex-end} .evcard .evin{padding:10px 12px;gap:6px;border-radius:16px} .evcard .evwho{font-size:14px;line-height:1.5} .evcard .evopts button{padding:6px 10px} .evcard .evopts b{font-size:13.5px} .evcard .evopts small{font-size:11.5px;line-height:1.35} }
+@media (max-height:480px){ .evcard .evopts{grid-template-columns:repeat(3,1fr)} .evcard .evopts small{display:none} .evcard .evwho{font-size:13px} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
@@ -4409,12 +4422,238 @@ function openNego(id){
     }, 380);
     upd(); save();
   };
-  md.querySelector('#send').onclick = send;
+  const evc = {kind:'buy', md, L, N, st:N, ag:!!L.agent, upd,
+    say:(w,t)=> w==='them' ? bubble('them', t) : bubble0(w, t),
+    mood:v=>{ N.mood = clamp(N.mood+v, 0, 100); }, pers:v=>{ N.persuade = Math.max(-3, (N.persuade||0)+v); },
+    cut:f=>{ const fl = Math.max(effReserve(L,N), N.lastOffer||0); if (N.lastAsk<=fl) return 0; const d = Math.round((N.lastAsk-fl)*f/10000)*10000; if (d<=0) return 0; N.lastAsk -= d; return d; },
+    tier:t=>{ N.tier = t; N.phase = 'offer'; N.hitChance = 1; },
+    deal:()=>{ const mid = Math.round((N.lastAsk+N.lastOffer)/2/10000)*10000; N.lastAsk = mid; N.done = true; bubble0('them', L.agent?'【仲介】屋主答應了！恭喜成交！':'好，那就這樣，成交！'); dealAgreed(L, mid); stageFx(md,'foe','happy','成交！','#17805a'); stageBanner(md,'🤝 各退一步成交'); upd(); save(); } };
+  md._evc = evc;
+  md.querySelector('#send').onclick = async () => { md.querySelectorAll('.evcard').forEach(x=>x.remove()); const r0 = N.round, o0 = N.lastOffer; await send(); if (N.round>r0 && !N.done){ tellBuy(evc, N.lastOffer!==o0); evMaybe(evc); } };
   md.querySelector('#say').addEventListener('keydown', e=>{ if (e.key==='Enter' && (e.ctrlKey||e.metaKey)) send(); });
   if (N.agreed) showAgreed(L, N.agreed, true);
   md.dataset.lid = L.id;
   battleize(md, 'nego', 'agency');
   if (N.agreed) md.querySelectorAll('.fig.foe').forEach(f=>{ f.dataset.lockExpr='1'; setExpr(f,'happy'); });
+}
+
+// ======================= 真實議價：突發狀況／對方反問／察言觀色 =======================
+const EV_BUY = [
+  {id:'budget', w:3, when:c=>c.N.round>=1,
+   line:c=>c.ag ? '【仲介】先跟您確認一下，您預算上限大概是多少？我好跟屋主喊價。' : '說真的，你預算上限到底多少？我好知道怎麼跟你談。',
+   opts:[
+    {l:'📊 用行情回答', me:c=>`預算不是重點，我是看這間值多少。附近類似的成交大概在 ${W(valueOf(c.L)*0.96)} 萬上下。`, reply:c=>c.ag?'【仲介】……您功課做得很足耶，我會跟屋主說。':'……你功課做得很足喔。', fx:{pers:1.2}, note:'👍 不亮底牌、把焦點拉回行情，是議價的基本功。'},
+    {l:'💸 老實說出上限', me:c=>`我最多大概只能到 ${W(c.N.lastAsk*0.97)} 萬。`, reply:c=>c.ag?'【仲介】好，那我知道您的範圍了。':'好，那我知道了。', fx:{pers:-1.5, mood:3}, note:'⚠️ 先亮底牌，對方知道你的上限，之後就很難再往下談。'},
+    {l:'🔄 反問對方底價', me:c=>c.ag?'那屋主心裡的底價是多少呢？':'那您心裡的底價是多少呢？', reply:c=>c.ag?'【仲介】哈，這我不能講啦……不過，不是現在這個數字就是了。':'哈，你很會喔。反正……不是現在這個數字就是了。', fx:{mood:-2, pers:0.6}, note:'🤝 互相試探：對方透露了一點口風——現在的開價還有空間。'}
+   ]},
+  {id:'family', w:2, when:c=>!c.ag && c.N.round>=1 && c.L.seller.pers!=='investor',
+   line:()=>'等我一下，我打個電話問一下家人……（走到陽台講電話）',
+   opts:[
+    {l:'⏳ 耐心等，不催', me:()=>'沒關係，您慢慢講，我們不急。', reply:()=>'（掛上電話）家人說可以再讓一點點，但不能太多喔。', fx:{mood:5, cut:0.15}, note:'😊 給對方時間商量，對方反而願意讓一步。'},
+    {l:'📞 我也問一下家人', me:()=>'那我也跟家人確認一下……（打電話）……家人說這個價格真的超出我們能力了。', reply:()=>'（嘆氣）唉，大家都有家人要交代啊……好啦，我再想想。', fx:{pers:1, tier:'hit'}, note:'🎭 用同樣的方式回應：讓對方知道你也有「家人」這關要過。'},
+    {l:'😤 催他快一點', me:()=>'這個要問很久嗎？我等一下還有事。', reply:()=>'（臉色一沉）買房子是大事，問一下也不行喔？', fx:{mood:-8}, note:'😠 催促讓屋主覺得被逼，情緒下降。'}
+   ]},
+  {id:'agentside', w:3, when:c=>c.ag && c.N.round>=1,
+   line:()=>'【仲介】（把你拉到一旁小聲說）其實屋主也蠻想賣的。您如果再加一點，我拚命去幫您談。',
+   opts:[
+    {l:'📝 簽要約書再談', me:()=>'那我簽要約書，把價格和條件寫清楚，請你拿去跟屋主談。', reply:()=>'【仲介】好！有書面我比較好說話，我馬上打給屋主。', fx:{pers:1.4, tier:'hit'}, note:'📜 要約書不用先付錢，又能讓仲介拿去跟屋主談，是很好的籌碼。'},
+    {l:'🔍 先問屋主底線', me:()=>'屋主上次說最低能接受多少？你先透露一點，我才知道怎麼加。', reply:()=>'【仲介】……好啦，偷偷跟您說，屋主那邊好像有再降一點的空間。', fx:{cut:0.12, mood:-1}, note:'🕵️ 仲介透露了一點口風，屋主開價小降。'},
+    {l:'💸 好，我再加', me:()=>'好吧，那我再加一點。', reply:()=>'【仲介】太好了！我馬上去跟屋主說。', fx:{pers:-1.2}, note:'💸 「再加一點我去幫您談」是仲介常見說法——加價前先讓對方讓步，會比較划算。'}
+   ]},
+  {id:'viewer', w:2, when:c=>c.N.round>=1 && !c.N.rival,
+   line:c=>c.ag ? '【仲介】不好意思，等一下還有一組客人要來看這間喔。' : '（門鈴響了）不好意思，下午還有一組客人約了要來看屋。',
+   opts:[
+    {l:'🧊 不受影響，照節奏談', me:()=>'沒關係，你們忙。我們照自己的步調談就好。', reply:c=>c.ag?'【仲介】……好，那我們繼續。':'……喔，好，那我們繼續。', fx:{pers:1, mood:1}, note:'🧊 不被「還有別人」牽著走——有人來看，不代表有人會出價。'},
+    {l:'❓ 問對方出價了沒', me:()=>'那組客人有出價嗎？有的話可以給我看斡旋書或要約書嗎？', go:c=> Math.random()<0.6
+      ? {reply:c.ag?'【仲介】（尷尬笑）呃……那組還沒出價啦，只是先來看看。':'（尷尬笑）……那組還沒出價啦，只是來看看。', fx:{tier:'hit', mood:-1}, note:'🕵️ 一問就破功：對方只是製造壓力，這是你的機會。'}
+      : {reply:c.ag?'【仲介】有啦，但細節不方便透露。':'有喔，不過細節不方便說。', fx:{mood:0}, note:'🤔 對方不肯給證明，真假難辨——穩住自己的節奏就好。'}},
+    {l:'😰 趕快加價', me:()=>'那……我是不是要加一點比較好？', reply:c=>c.ag?'【仲介】對啊，現在加一點比較保險喔！':'你有誠意的話，當然可以啊。', fx:{pers:-1.2}, note:'😰 被製造出來的競爭嚇到、主動加價——這正是對方想要的。'}
+   ]},
+  {id:'cond', w:3, when:c=>c.N.lastOffer && (c.N.lastAsk-c.N.lastOffer)/c.N.lastAsk < 0.07,
+   line:c=>c.ag ? '【仲介】屋主說這個價可以考慮，不過家具家電他要帶走，交屋也要延到三個月後。' : '這個價我可以考慮啦，不過家具家電我要帶走，交屋也要延到三個月後。',
+   opts:[
+    {l:'🔁 換條件：家電留下', me:()=>'價格照我們談的方向，冷氣、熱水器、廚具留下來，交屋時間我可以配合。', reply:c=>c.ag?'【仲介】屋主說家電留下沒問題，價格他再讓一點。':'嗯……家電留給你也好，省得我搬。價格我再讓一點。', fx:{cut:0.3, mood:4}, note:'🔁 以條件換價格：雙方都有台階下，真實議價很常見。'},
+    {l:'🧮 延後交屋要反映價格', me:()=>'交屋延三個月，我得多付三個月房租，這部分價格要反映一下。', reply:c=>c.ag?'【仲介】屋主說……好吧，房租的部分他可以體諒。':'……好吧，房租的部分我可以體諒。', fx:{cut:0.4, mood:-2}, note:'🧮 用具體成本（房租）爭取讓價，有根據比較容易成功。'},
+    {l:'✅ 都沒問題', me:()=>'好啊，都沒問題。', reply:c=>c.ag?'【仲介】屋主很開心喔！':'你人真好！', fx:{mood:6}, note:'🙂 屋主很開心，但你也放掉了一個談判籌碼。'}
+   ]},
+  {id:'upset', w:4, when:c=>c.N.mood<=48 && c.N.round>=1,
+   line:c=>c.ag ? '【仲介】屋主有點不高興，說一直被砍價，心裡很不舒服……' : '你們一直砍價，老實說我聽了心裡很不舒服。',
+   opts:[
+    {l:'🙏 先道歉再說明', me:()=>'不好意思，我不是嫌房子，是真的很喜歡，才會認真算預算。', reply:c=>c.ag?'【仲介】我跟屋主說了，他口氣緩和很多。':'……好啦，我知道你是認真的。', fx:{mood:12}, note:'💛 先處理情緒，再處理事情。'},
+    {l:'📊 只講數字', me:()=>'不是砍價，附近成交真的就是這個水準。', go:c=>['investor','suspicious'].includes(c.L.seller.pers) ? {reply:'……數字我認。好，繼續談。', fx:{mood:3, pers:0.8}, note:'📊 這位屋主吃數字這一套。'} : {reply:'數字數字，你們年輕人就只會講數字。', fx:{mood:-3, pers:0.6}, note:'📊 有道理，但對方現在需要的是被尊重。'}},
+    {l:'🚪 那就不談了', me:()=>'如果讓您不舒服，那我們今天先到這邊。', go:c=> Math.random()<0.45 ? {reply:'欸欸，先別走嘛……好啦，我再讓一點。', fx:{cut:0.2, mood:-2}, note:'🚪 以退為進奏效了！'} : {reply:'（沉默）……那你自己考慮清楚再說。', fx:{mood:-6}, note:'🚪 以退為進失敗，屋主更不開心了。'}}
+   ]},
+  {id:'tax', w:2, when:c=>c.N.round>=2,
+   line:c=>c.ag ? '【仲介】對了，稅費部分屋主的意思是：增值稅他付，契稅、代書費您付。' : '對了，稅費怎麼算？我的意思是增值稅我付，契稅、代書費你付。',
+   opts:[
+    {l:'📋 照一般慣例分攤', me:()=>'照一般慣例：增值稅賣方付、契稅買方付，代書費各付各的，房屋稅和地價稅照交屋日分算。', reply:c=>c.ag?'【仲介】哇，您很懂耶。好，就照慣例。':'喔……你很懂喔。好，就照慣例。', fx:{pers:1, mood:2}, note:'📚 懂行規的買方，對方不敢亂開條件。'},
+    {l:'💰 代書費全由對方出', me:()=>'代書費全部您出好不好？', reply:c=>c.ag?'【仲介】屋主說這樣不太合慣例……不過價格可以再讓一點點。':'這不太合慣例吧……好啦，價格算你少一點點。', fx:{mood:-3, cut:0.05}, note:'🤏 要求超出慣例，對方不太高興，只換到一點點。'},
+    {l:'🤷 都聽你的', me:()=>'好啊，都聽您的。', reply:c=>c.ag?'【仲介】好的！':'好，那就這樣。', fx:{pers:-0.8}, note:'⚠️ 不清楚稅費怎麼分，可能多付了不該付的錢。'}
+   ]},
+  {id:'deposit', w:2, when:c=>c.ag && c.N.round>=2,
+   line:()=>'【仲介】要不要先下個斡旋金？有斡旋金我去跟屋主談，比較有說服力。',
+   opts:[
+    {l:'📝 改簽要約書', me:()=>'我簽要約書就好，條件一樣寫清楚。', reply:()=>'【仲介】好，要約書也可以，我拿去跟屋主談。', fx:{pers:1.1}, note:'📝 要約書和斡旋金效果相近，但不用先付錢。'},
+    {l:'💵 付斡旋金 10 萬', me:()=>'好，我先付 10 萬斡旋金，表示誠意。', reply:()=>'【仲介】太好了！屋主看到斡旋金一定會認真考慮。', fx:{pers:1.5, mood:3, tier:'hit'}, note:'💵 斡旋金代表誠意；但屋主一同意就轉成定金，之後反悔可能被沒收。'},
+    {l:'🙅 先不用', me:()=>'先不用，我們口頭談就好。', reply:()=>'【仲介】好吧……那我盡量幫您轉達。', fx:{mood:-1}, note:'🙅 可以，但仲介比較難幫你去說服屋主。'}
+   ]},
+  {id:'split', w:5, when:c=>{ const N = c.N; if (!N.lastOffer) return false; const mid = Math.round((N.lastAsk+N.lastOffer)/2/10000)*10000; return (N.lastAsk-N.lastOffer)/N.lastAsk <= 0.035 && mid >= effReserve(c.L,N) && mid < N.lastAsk; },
+   line:c=>{ const mid = Math.round((c.N.lastAsk+c.N.lastOffer)/2/10000)*10000; return c.ag ? `【仲介】差這一點點而已，我跟屋主說各退一步，取中間 ${W(mid)} 萬好不好？` : `差這一點點了，我們各退一步，取中間 ${W(mid)} 萬怎麼樣？`; },
+   opts:[
+    {l:'🤔 再撐一下', me:()=>'可以再少一點嗎？我真的很有誠意。', go:c=> Math.random()<0.5 ? {reply:c.ag?'【仲介】屋主說……好吧，再讓一點，但這真的是最後了。':'……好吧，再讓一點，這真的是最後了。', fx:{cut:0.3}, note:'🤏 再撐一下成功了，但別撐太久。'} : {reply:c.ag?'【仲介】屋主有點不耐煩了……':'你這樣就有點過分了喔。', fx:{mood:-5}, note:'😬 撐太久，屋主開始不耐煩了。'}},
+    {l:'🤝 好，就中間價', me:c=>`好，就 ${W(Math.round((c.N.lastAsk+c.N.lastOffer)/2/10000)*10000)} 萬，成交！`, deal:'mid'},
+    {l:'🎁 中間價＋家電留下', me:c=>`中間價 ${W(Math.round((c.N.lastAsk+c.N.lastOffer)/2/10000)*10000)} 萬可以，冷氣家電留下來就成交。`, deal:'mid', note:'🎁 價格加條件一起談定，多賺了一組家電。'}
+   ]},
+  {id:'today', w:2, when:c=>c.N.round>=2 || c.L.seller.pers==='rush',
+   line:c=>c.ag ? '【仲介】屋主問您今天能不能決定？可以的話價格比較好談。' : '你今天能決定嗎？可以的話，價格我們好談。',
+   opts:[
+    {l:'💳 拿出資金證明', me:()=>'自備款都準備好了，這是存款證明，貸款也預審過了。', reply:c=>c.ag?'【仲介】屋主說這樣他放心多了。':'喔，準備得很齊全嘛，這樣我放心。', fx:{pers:1.2, mood:3}, note:'💳 讓對方相信你「買得起、會成交」，就是最好的籌碼。'},
+    {l:'✅ 價格對就今天簽', me:()=>'價格對的話，我今天就可以簽。', go:c=> c.L.seller.pers==='rush' ? {reply:'好！那我們把價格談好，今天就簽！', fx:{tier:'crit', pers:0.8}, note:'⚡ 正中急售屋主的需求！'} : {reply:c.ag?'【仲介】好，我跟屋主說。':'好，那我們把價格談好。', fx:{pers:0.6}, note:'✅ 表達成交意願，對方會更認真談。'}},
+    {l:'🤔 回去想想', me:()=>'我還要回去想一下。', reply:c=>c.ag?'【仲介】好……那您想好再跟我說。':'好吧……那你想好再說。', fx:{pers:0.5, mood:-2}, note:'⏳ 以時間為籌碼：對方會擔心你跑掉，但也可能冷掉。'}
+   ]},
+  {id:'story', w:3, when:c=>!c.ag && ['chatty','emotional','stubborn','vain'].includes(c.L.seller.pers) && c.N.round>=1,
+   line:()=>'（指著門框上的刻痕）你看，這是我小孩小時候量身高留下的……那時候這附近還都是稻田呢。',
+   opts:[
+    {l:'👂 認真聽，問當年的事', me:()=>'好有回憶喔！那時候這附近是什麼樣子？', go:c=>({reply:'哈哈，那時候啊……（聊了好一陣子）……跟你聊天很開心，價格我們好說。', fx:{mood:10, ...(c.L.seller.pers==='chatty'?{tier:'hit'}:{})}, note:'💛 對感情派、健談的屋主來說，被傾聽比被稱讚更受用。'})},
+    {l:'📸 稱讚保養得好', me:()=>'看得出來您很用心照顧這間房子。', reply:()=>'對啊，每年都有在整理。', fx:{mood:5, pers:0.3}, note:'🙂 不錯的回應。'},
+    {l:'😅 打斷，回到價格', me:()=>'嗯嗯……那我們回到價格的部分？', reply:()=>'（愣了一下）……喔，好啦。', fx:{mood:-6}, note:'😬 打斷對方的回憶，對方覺得你只在乎錢。'}
+   ]},
+  {id:'sus', w:4, when:c=>c.L.seller.pers==='suspicious' && c.N.round>=1,
+   line:()=>'你該不會是投資客派來的吧？之前就有人假裝自住來壓價。',
+   opts:[
+    {l:'🪪 拿出自住證明', me:()=>'我是自住，在附近上班，這是工作證明，戶籍也會遷進來。', reply:()=>'……好，看起來是真的。那我們好好談。', fx:{mood:10, pers:1}, note:'🪪 疑心重的屋主要的是「證據」，不是保證。'},
+    {l:'📊 誰買都一樣看行情', me:()=>'不管誰買，價格都是看行情的。', reply:()=>'哼，話是這樣講啦。', fx:{mood:-2, pers:0.6}, note:'📊 有道理，但沒有消除對方的疑慮。'},
+    {l:'😂 開玩笑帶過', me:()=>'哈哈，我看起來像嗎？', reply:()=>'（盯著你看）……很難說喔。', fx:{mood:-6}, note:'😬 對疑心病屋主打哈哈，只會更可疑。'}
+   ]},
+  {id:'vain', w:4, when:c=>c.L.seller.pers==='vain' && c.N.round>=1,
+   line:()=>'這個價格賣你，傳出去鄰居會笑我賣便宜了。',
+   opts:[
+    {l:'🏆 稱讚他懂行情', me:()=>'您是懂行情的人，賣在合理的價格才是有眼光。', reply:()=>'……嗯，這倒是。懂行情的人才知道什麼是合理。', fx:{mood:6, tier:'hit'}, note:'🏆 給台階下：讓「降價」變成「有眼光」。'},
+    {l:'🤫 我不會到處說', me:()=>'我不會到處講，對外就說您是換大房子才割愛的。', reply:()=>'哈，你這年輕人很會講話。', fx:{mood:8, pers:0.5}, note:'🤫 顧到對方面子，氣氛好很多。'},
+    {l:'📢 反正實價登錄會公開', me:()=>'反正成交價本來就會在實價登錄公開啊。', reply:()=>'（臉色一變）……那更不能賣便宜啊！', fx:{mood:-5, pers:0.3}, note:'📢 說的是事實，但當面戳破讓他很沒面子。'}
+   ]},
+  {id:'loan', w:2, when:c=>c.N.round>=2,
+   line:c=>c.ag ? '【仲介】屋主問說，您貸款都辦好了嗎？' : '對了，你貸款都問好了嗎？',
+   opts:[
+    {l:'🏦 銀行估價偏低', me:c=>`我問過銀行，估價大概只到 ${W(valueOf(c.L)*0.93)} 萬，超過的部分要自己補現金。`, reply:c=>c.ag?'【仲介】嗯……銀行估價確實是個問題，我跟屋主說。':'喔……銀行估這麼低喔。', fx:{pers:1.2}, note:'🏦 用第三方（銀行估價）說話，比自己說「太貴」更有力。'},
+    {l:'✅ 都沒問題', me:()=>'都沒問題，額度很夠。', reply:c=>c.ag?'【仲介】那太好了！':'那就好。', fx:{pers:-0.6}, note:'⚠️ 說「額度很夠」，等於告訴對方你還有加價空間。'},
+    {l:'🤷 還沒問', me:()=>'還沒去問耶。', reply:c=>c.ag?'【仲介】建議您先去問一下喔……':'那你要不要先去問清楚再來談？', fx:{mood:-2}, note:'🤷 沒先問銀行，對方會懷疑你是不是認真的買方。'}
+   ]}
+];
+const EV_SELL = [
+  {id:'why', w:3, when:c=>c.B.round>=1,
+   line:()=>'你們為什麼要賣呢？房子是不是有什麼問題？',
+   opts:[
+    {l:'🙂 據實說明原因', me:()=>'我們因為換工作要搬到外縣市，房子本身住得很好。', reply:()=>'喔，原來如此，那我比較放心。', fx:{mood:6, pers:0.5}, note:'🙂 交代清楚賣屋原因，買方比較安心。'},
+    {l:'📄 拿出屋況說明書', me:()=>'這是屋況說明書和修繕紀錄，您可以慢慢看。', reply:()=>'哇，資料好完整，看起來屋主很用心。', fx:{mood:3, pers:1}, note:'📄 資料透明，最能建立信任。'},
+    {l:'🤐 不方便說', me:()=>'這個……不太方便說。', reply:()=>'（皺眉）……這樣我會有點擔心耶。', fx:{mood:-5}, note:'🤐 避而不答，買方會往壞處想。'}
+   ]},
+  {id:'leak', w:4, when:c=>(c.p.L.issues||[]).some(x=>/漏水|壁癌/.test(x)) && c.B.round>=1,
+   line:()=>'牆角那一塊顏色怪怪的，是不是漏水過？',
+   opts:[
+    {l:'✅ 誠實說明＋修繕紀錄', me:()=>'之前有漏水，已經找到原因處理過，這是修繕紀錄。交屋前我會再請師傅確認。', reply:()=>'謝謝你這麼坦白，有處理過我就比較放心了。', fx:{mood:6, pers:1}, note:'✅ 主動揭露瑕疵，買方反而更信任你。'},
+    {l:'🔧 交屋前會修好', me:()=>'這個交屋前我會負責修好，合約上可以寫清楚。', reply:()=>'好，有寫進合約就好。', fx:{mood:4, pers:0.6}, note:'🔧 把修繕責任寫進合約，買方安心。'},
+    {l:'🙈 沒有啦，那是油漆', me:()=>'沒有啦，那只是油漆顏色不均。', go:c=>{ c.B.lied = true; return {reply:'……喔，好吧。', fx:{mood:1}, note:'⚠️ 隱瞞已知瑕疵，之後買方發現可以主張瑕疵擔保，要求減價、解約甚至賠償。'}; }}
+   ]},
+  {id:'round', w:5, when:c=>{ const B = c.B, ask = c.ask, mx = c.max(); const mid = Math.round((B.offer+ask)/2/10000)*10000; return (ask-B.offer)/ask <= 0.04 && mid <= mx && mid > B.offer; },
+   line:c=>`差這麼一點了，湊個整數，取中間 ${W(Math.round((c.B.offer+c.ask)/2/10000)*10000)} 萬怎麼樣？`,
+   opts:[
+    {l:'🤔 再撐一下', me:()=>'這已經是很實在的價格了，可以再加一點嗎？', go:c=> Math.random()<0.5 ? {reply:'……好吧，再加一點，這真的是極限了。', fx:{raise:0.35}, note:'🤏 再撐一下成功了。'} : {reply:'你這樣我有點為難耶。', fx:{mood:-5}, note:'😬 買方開始不耐煩了。'}},
+    {l:'🤝 好，就中間價', me:c=>`好，就 ${W(Math.round((c.B.offer+c.ask)/2/10000)*10000)} 萬，成交！`, deal:'mid'},
+    {l:'🎁 中間價＋冷氣留下', me:c=>`中間價 ${W(Math.round((c.B.offer+c.ask)/2/10000)*10000)} 萬，冷氣我留下來給你們。`, deal:'mid', note:'🎁 送個人情，買方很開心。'}
+   ]},
+  {id:'revisit', w:2, when:c=>c.B.round>=1,
+   line:()=>'我想週末帶爸媽再來看一次，再決定可以嗎？',
+   opts:[
+    {l:'👍 歡迎，資料幫你準備好', me:()=>'當然歡迎！我把管理費、修繕紀錄都整理好，週末給你們看。', reply:()=>'太好了，謝謝你這麼用心。', fx:{mood:5, tier:'hit'}, note:'👍 讓買方的家人也安心，成交機率大增。'},
+    {l:'⏰ 週末前還有人要看', me:()=>'可以，不過週末前還有其他人約看喔。', go:c=> Math.random()<0.5 ? {reply:'……那我們盡快決定好了。', fx:{pers:1}, note:'⏰ 適度的時間壓力奏效了。'} : {reply:'喔……那你們先給別人看沒關係。', fx:{mood:-3}, note:'😬 壓力給太多，買方反而退縮。'}},
+    {l:'😟 還要等那麼久喔', me:()=>'還要等到週末喔？', reply:()=>'買房子是大事嘛……', fx:{mood:-4}, note:'😟 急躁會讓買方覺得你很想脫手。'}
+   ]},
+  {id:'loanworry', w:2, when:c=>c.B.round>=2,
+   line:()=>'我怕銀行估價沒那麼高，貸款不夠怎麼辦？',
+   opts:[
+    {l:'📊 提供成交資料給銀行', me:()=>'附近的成交紀錄和屋況資料我都可以提供，讓銀行鑑價有依據。', reply:()=>'這樣很好，謝謝！', fx:{pers:1}, note:'📊 幫買方解決問題，就是幫自己守住價格。'},
+    {l:'🔁 交屋時間配合你', me:()=>'交屋時間可以配合你辦貸款，不用急。', reply:()=>'太好了，這樣壓力小很多。', fx:{mood:6, pers:0.4}, note:'🔁 用條件換價格，價格不用讓。'},
+    {l:'💸 那我降價好了', me:()=>'不然……價格我再讓一點？', reply:()=>'真的嗎？那太好了！', fx:{pers:-1.2}, note:'💸 對方還沒開口，你就先讓步了。'}
+   ]},
+  {id:'fees', w:2, when:c=>c.B.round>=2,
+   line:()=>'代書費、規費那些，能不能你們多出一點？',
+   opts:[
+    {l:'📋 照慣例各自負擔', me:()=>'一般慣例是各付各的：增值稅我付，契稅你們付，代書費各自負擔。', reply:()=>'喔……好，照慣例就照慣例。', fx:{pers:0.6}, note:'📋 懂行規，對方不會亂開條件。'},
+    {l:'🎁 代書費我出，價格照我的', me:()=>'代書費我出，但價格要照我的。', reply:()=>'嗯……好，那我們價格再往你那邊靠一點。', fx:{raise:0.2, mood:2}, note:'🎁 用小成本換價格，划算。'},
+    {l:'🤷 好啊', me:()=>'好啊，都可以。', reply:()=>'謝謝！', fx:{pers:-1}, note:'🤷 太好說話，對方可能會得寸進尺。'}
+   ]},
+  {id:'movein', w:2, when:c=>c.B.round>=1 && /外派|首購|換屋|小家庭/.test((BUYER_TYPES[c.B.type]||{}).label||''),
+   line:()=>'我們很急著入住，能不能下個月就交屋？',
+   opts:[
+    {l:'📅 可以，但價格照我的', me:()=>'可以配合下個月交屋，但價格要照我的。', reply:()=>'……好吧，時間對我們比較重要。', fx:{raise:0.35}, note:'📅 對方急，時間就是你的籌碼。'},
+    {l:'🙂 好啊沒問題', me:()=>'好啊，沒問題！', reply:()=>'太好了，謝謝你！', fx:{mood:6}, note:'🙂 買方很開心，但你沒換到任何東西。'},
+    {l:'🙅 不行，要三個月', me:()=>'不行，我需要三個月找房子。', reply:()=>'三個月太久了……', fx:{mood:-6}, note:'🙅 沒有彈性，買方可能另找別間。'}
+   ]}
+];
+const TELL_BUY = {
+  far:['屋主笑了一下，搖搖頭——你的出價離他心裡的數字還很遠。','屋主連想都沒想就搖頭——差距還很大。','屋主把茶杯放下，表情沒什麼變化——還差得遠。'],
+  mid:['屋主皺著眉頭算了一下——有在考慮，但還差一段。','屋主停頓了幾秒才回話——你的出價開始接近他的底線了。','屋主拿起手機按了按計算機——在認真考慮了。'],
+  near:['屋主沉默了一下，手指在桌上輕敲——你的出價可能已經很接近他的底線！','屋主跟家人交換了一個眼神——你的數字很接近了！','屋主嘆了口氣，沒有馬上拒絕——非常接近了！'],
+  firm:['屋主說這句話時語氣很堅定，看起來開價真的快到底了。'],
+  agFar:['仲介聽到數字，苦笑了一下——這個價格恐怕很難談。'], agMid:['仲介邊聽邊點頭做筆記——有機會，但還要再努力。'], agNear:['仲介眼睛亮了一下，馬上說要打給屋主——你的出價很接近了！']
+};
+const TELL_SELL = {
+  room:['買方跟另一半交換了一個眼神——看起來預算還有空間。','買方雖然搖頭，但一直在看客廳——他很喜歡這間。'],
+  mid:['買方拿出手機按計算機——快到他的預算了。','買方小聲跟家人討論起來——在認真考慮。'],
+  top:['買方嘆了口氣：「真的到頂了……」——看起來是實話。','買方把資料闔上——這大概是他的極限了。']
+};
+function evWait(md, fn, tries){ tries = tries||0; if (!md.isConnected) return; if ((md.classList.contains('talking') || document.querySelector('.popov') || document.querySelector('.memecard,.critfx')) && tries<40){ setTimeout(()=>evWait(md, fn, tries+1), 300); return; } fn(); }
+function evShow(c, E){
+  const md = c.md; md.querySelectorAll('.evcard').forEach(x=>x.remove());
+  const line = E.line(c), sp = c.kind==='buy' ? (/^【仲介】/.test(line) ? '仲介 '+agentLook(c.L.id).name : (c.ag ? '屋主（仲介轉述）' : '屋主 '+c.L.seller.name)) : (c.agent ? '買方 '+c.B.name : '買方 '+c.B.name);
+  const tag = /打電話|門鈴|刻痕/.test(line) ? '🎭 突發狀況' : /\?|？/.test(line) ? '💬 對方問你' : '🎭 談判轉折';
+  const d = document.createElement('div'); d.className = 'evcard'; d.setAttribute('role','dialog');
+  d.innerHTML = `<div class="evin"><div class="evtag">${tag}</div><div class="evwho"><b>${esc(sp)}</b><span>「${esc(line.replace(/^【仲介】/,''))}」</span></div><div class="evq">你會怎麼回應？</div>
+    <div class="evopts">${E.opts.map((o,i)=>`<button type="button" data-eo="${i}"><b>${esc(o.l)}</b><small>「${esc(o.me(c))}」</small></button>`).join('')}</div></div>`;
+  md.appendChild(d); sfx('page');
+  c.say('them', line);
+  d.querySelectorAll('[data-eo]').forEach(b=>b.onclick = () => { if (d.dataset.done) return; d.dataset.done = '1'; sfx('click'); d.remove(); evPick(c, E, E.opts[+b.dataset.eo]); });
+}
+function evPick(c, E, o){
+  const me = o.me(c); c.say('me', me);
+  if (o.deal==='mid'){ if (o.note) c.say('sys', o.note); c.deal(); return; }
+  const r = o.go ? o.go(c) : {reply:o.reply ? o.reply(c) : '', fx:o.fx||{}, note:o.note};
+  if (r.reply) c.say('them', r.reply);
+  const fx = r.fx || {}, out = [];
+  if (fx.mood){ c.mood(fx.mood); out.push(`情緒 ${fx.mood>0?'+':''}${fx.mood}`); }
+  if (fx.pers){ c.pers(fx.pers); out.push(fx.pers>0 ? '說服力 ▲' : '說服力 ▼'); }
+  if (fx.cut){ const d = c.cut(fx.cut); if (d>0) out.push(`屋主讓價 ${W(d)} 萬`); }
+  if (fx.raise){ const d = c.raise(fx.raise); if (d>0) out.push(`買方加價 ${W(d)} 萬`); }
+  if (fx.tier){ c.tier(fx.tier); out.push(fx.tier==='crit' ? '🔥 會心一擊：下次出價對方可能大幅讓步' : '💥 對方動搖：下次出價會讓步'); }
+  c.say('sys', (r.note||'') + (out.length ? `（${out.join('・')}）` : ''));
+  const good = (fx.mood||0)>0 || (fx.pers||0)>0 || fx.cut || fx.raise || fx.tier, bad = (fx.mood||0)<0 || (fx.pers||0)<0;
+  stageFx(c.md, 'foe', good && !bad ? 'happy' : bad && !good ? 'angry' : '', good && !bad ? '👍' : bad && !good ? '👎' : '…', good && !bad ? '#17805a' : bad && !good ? '#d7263d' : '#6f6a60');
+  c.upd(); save();
+}
+function evMaybe(c){
+  const st = c.st, r = st.round||0;
+  if (st.done || window.__NOEVT) return;
+  st.evN = st.evN||0; st.evUsed = st.evUsed||{};
+  if (st.evN >= 4 || r - (st.evAt||-9) < 2 || r < 1) return;
+  if (Math.random() > (window.__EVP ?? 0.42)) return;
+  const pool = (c.kind==='buy' ? EV_BUY : EV_SELL).filter(e=>!st.evUsed[e.id] && e.when(c));
+  if (!pool.length) return;
+  let tot = pool.reduce((a,e)=>a+e.w,0), x = Math.random()*tot, E = pool[0]; for (const e of pool){ x -= e.w; if (x<=0){ E = e; break; } }
+  st.evUsed[E.id] = 1; st.evN++; st.evAt = r;
+  const r0 = r; setTimeout(()=>evWait(c.md, ()=>{ if (st.done || (st.round||0)!==r0 || !c.md.isConnected) return; evShow(c, E); }), 1100);
+}
+function tellBuy(c, offered){
+  const N = c.N; if (N.done || !offered || Math.random() > 0.75) return;
+  const res = effReserve(c.L, N), d = (res - N.lastOffer)/res, ag = c.ag;
+  let t = d > 0.07 ? sayOne(ag?TELL_BUY.agFar:TELL_BUY.far, N) : d > 0.025 ? sayOne(ag?TELL_BUY.agMid:TELL_BUY.mid, N) : sayOne(ag?TELL_BUY.agNear:TELL_BUY.near, N);
+  if ((N.lastAsk - res)/res < 0.015 && d <= 0.07) t += ' ' + TELL_BUY.firm[0];
+  c.say('sys', '👀 察言觀色：' + t);
+}
+function tellSell(c){
+  const B = c.B; if (B.done || (B.phase||'talk')!=='talk' || Math.random() > 0.6) return;
+  const mx = c.max(), g = (mx - B.offer)/mx;
+  c.say('sys', '👀 察言觀色：' + sayOne(g > 0.05 ? TELL_SELL.room : g > 0.015 ? TELL_SELL.mid : TELL_SELL.top, B));
 }
 
 // ======================= 談判節奏：話術 → 動搖 → 出價 → 再話術 =======================
@@ -6296,7 +6535,13 @@ function saleOffer(p){
     }
     upd();
   };
-  md.querySelector('#send').onclick = send;
+  const evc = {kind:'sell', md, p, B, st:B, agent, ask:s.ask, max:maxNow, upd,
+    say:(w,t)=>bubble(w,t), mood:v=>{ B.mood = clamp(B.mood+v, 0, 100); }, pers:v=>{ B.persuade = Math.max(-3, (B.persuade||0)+v); },
+    raise:f=>{ const mx = Math.min(maxNow(), s.ask); if (mx<=B.offer) return 0; const d = Math.round((mx-B.offer)*f/10000)*10000; if (d<=0) return 0; B.offer += d; return d; },
+    tier:t=>{ B.tier = t; B.phase = 'offer'; B.hitChance = 1; },
+    deal:()=>{ const mid = Math.round((B.offer+s.ask)/2/10000)*10000; B.offer = mid; B.done = true; delete md.dataset.lock; bubble('them','好，那就這樣，成交！'); upd(); setTimeout(()=>completeSale(p, mid), 300); } };
+  md._evc = evc;
+  md.querySelector('#send').onclick = () => { md.querySelectorAll('.evcard').forEach(x=>x.remove()); const r0 = B.round; send(); if (B.round>r0 && !B.done){ tellSell(evc); evMaybe(evc); } };
   md.querySelector('#say').addEventListener('keydown', e=>{ if (e.key==='Enter' && (e.ctrlKey||e.metaKey)) send(); });
   battleize(md, 'sell', agent?'agency':'home');
 }
