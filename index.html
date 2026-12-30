@@ -2283,7 +2283,7 @@ html body #mw #md.arena .qrow{background:#fff7d6;}
   html body #mw #md.arena .arstat{top:8px;left:auto;right:8px;width:52%!important;max-height:calc(46vh - 100px);padding:7px 9px!important;gap:4px!important;font-size:11px;border-width:2px!important}
   html body #mw #md.arena>.x{top:8px!important;left:8px!important;right:auto!important;width:30px!important;height:30px!important}
   html body #mw #md.arena .arstat .arhead{font-size:11.5px;padding-bottom:3px}
-  html body #mw #md.arena .arstat>*:not(.arhead):not(.gainbar):not(.phasebox):not(.gapbox):not(.pricebox):not(.feebox):not(#rivalBox):not(:has(#moodBar)):not(:has(#bMood)):not(.terms){display:none!important}
+  html body #mw #md.arena .arstat>*:not(.arhead):not(.gainbar):not(.radar):not(.rpref):not(.phasebox):not(.gapbox):not(.pricebox):not(.feebox):not(#rivalBox):not(:has(#moodBar)):not(:has(#bMood)):not(.terms){display:none!important}
   html body #mw #md.arena .arstat .pricebox{padding:4px 6px!important}
   html body #mw #md.arena .arstat .pricebox .meta,html body #mw #md.arena .arstat .pricebox .orig{display:none!important}
   html body #mw #md.arena .arstat .bigprice,html body #mw #md.arena .arstat #bOffer{font-size:18px!important}
@@ -3095,6 +3095,135 @@ html.lite #sharebox,html.lite .quiz .qzsay{box-shadow:none}
 .evcard .evopts b{font-size:15px;color:#ffd23f}.evcard .evopts small{font-size:12.5px;opacity:.9;line-height:1.45}
 @media (max-width:700px){ .evcard{padding:8px;align-items:flex-end} .evcard .evin{padding:10px 12px;gap:6px;border-radius:16px} .evcard .evwho{font-size:14px;line-height:1.5} .evcard .evopts button{padding:6px 10px} .evcard .evopts b{font-size:13.5px} .evcard .evopts small{font-size:11.5px;line-height:1.35} }
 @media (max-height:480px){ .evcard .evopts{grid-template-columns:repeat(3,1fr)} .evcard .evopts small{display:none} .evcard .evwho{font-size:13px} }
+
+/* ===== 精簡文字：系統訊息改成短標籤 ===== */
+.stage .ntwrap{position:absolute;z-index:21;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;width:max-content;max-width:92%}
+.stage .ntchip{background:rgba(8,12,28,.86);color:#fff;border:2px solid #ffd23f;border-radius:999px;padding:4px 14px;font-weight:900;font-size:14px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:ntIn .25s ease-out;transition:opacity .45s,transform .45s}
+.stage .ntchip.out{opacity:0;transform:translateY(-8px)}
+@keyframes ntIn{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+@media (max-width:700px){ .stage .ntwrap{bottom:8px} .stage .ntchip{font-size:12.5px;padding:3px 11px} }
+.lvtipd{margin:6px 0 2px}.lvtipd summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#8a6a10;list-style:none}.lvtipd summary::-webkit-details-marker{display:none}.lvtipd summary::after{content:' ▾';opacity:.6}
+.lvtipd .lvtips{margin:4px 0 0}
+.lvbrief .lvdisc{margin:6px 0 0;font-size:11px;opacity:.8}
+.evcard .evopts button{flex-direction:row;align-items:center;padding:10px 14px}
+.evcard .evopts b{font-size:15.5px}
+
+/* ===================== 卡牌議價 ===================== */
+.rb{display:inline-block;font-style:normal;font-weight:900;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;color:#fff;vertical-align:middle;letter-spacing:.02em}
+.rb.r-N{background:#8a94a6}.rb.r-R{background:linear-gradient(135deg,#3d8bff,#1d4fc4)}.rb.r-SR{background:linear-gradient(135deg,#b25cff,#6a1fd1);box-shadow:0 0 0 1px #ffd23f inset}
+.rb.r-SSR{background:linear-gradient(90deg,#ff4d6d,#ffb347,#ffe66d,#4dd599,#4db8ff,#b25cff,#ff4d6d);background-size:300% 100%;animation:ssrBg 2.5s linear infinite;color:#1f2a44;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+@keyframes ssrBg{to{background-position:300% 0}}
+html body #mw #md.arena.cardui .cmd .cmdtabs,html body #mw #md.arena.cardui .cmd .cmdpanes{display:none!important}
+html body #mw #md.arena.cardmode .arstat>.gapbox,html body #mw #md.arena.cardmode .arstat>.phasebox,#md.cardmode .sugrow,#md.cardmode #qRow,#md.cardmode #issRow,#md.cardmode .phasebox,#md.cardmode .gapbox,#md.cardmode #skipOff,#md.cardmode #bidRow,#md.cardui .sugrow{display:none!important}
+html body #mw #md.arena.cardui .cmd{display:flex!important;grid-template-columns:none!important;width:100%;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(20,27,51,.96),rgba(8,12,28,.98))!important;border:3px solid #fff!important;border-radius:14px!important;padding:6px 8px 8px!important;box-shadow:0 0 0 3px #050814!important;min-height:0}
+#md.cardui .cmd.handoff .hand,#md.cardui .cmd.handoff .handbar{display:none}
+.handbar{display:flex;align-items:center;gap:8px;min-height:34px;color:#fff}
+.handbar .hbinfo{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:13px}
+.handbar .hbinfo b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.handbar .hbinfo small{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.handbar .hbr{font-style:normal;font-weight:900;color:#ffd23f;background:rgba(255,210,63,.14);border:1.5px solid #ffd23f;border-radius:999px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+.handbar button{border:2px solid #ffd23f;background:rgba(255,210,63,.12);color:#ffd23f;border-radius:999px;font-weight:900;font-size:13px;padding:4px 11px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.handbar button:disabled{opacity:.4;cursor:default}
+.handbar .hbplay{background:linear-gradient(#ffe27a,#ffc93c);color:#1f2a44;border-color:#fff;font-size:15px;padding:6px 18px;box-shadow:0 3px 0 #b8860b;animation:tbPulseB 1s ease-in-out infinite alternate}
+.handbar .hbdeck{font-size:12.5px;opacity:.8;white-space:nowrap}
+.hand{display:flex;justify-content:center;gap:8px;padding:10px 2px 2px;perspective:700px}
+.hand .handempty{color:#fff;opacity:.8;margin:20px 0}
+.card{position:relative;flex:0 1 112px;aspect-ratio:5/7;min-width:0;border-radius:12px;border:3px solid #cfd6e0;background:linear-gradient(160deg,#f4f6fa,#c9d0dc);color:#1f2a44;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 5px 6px;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s;overflow:hidden;animation:cardIn .35s ease-out backwards}
+.hand .card:nth-child(2){animation-delay:.05s}.hand .card:nth-child(3){animation-delay:.1s}.hand .card:nth-child(4){animation-delay:.15s}.hand .card:nth-child(5){animation-delay:.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) rotateX(40deg)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px)}
+.card.sel{transform:translateY(-14px) scale(1.06);box-shadow:0 0 0 3px #ffd23f,0 0 24px rgba(255,210,63,.85),0 10px 22px rgba(0,0,0,.4);z-index:2}
+.card .cr{position:absolute;top:4px;left:5px;font-weight:900;font-size:12px;letter-spacing:.02em}
+.card .ci{font-size:30px;line-height:1.1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.card .cn{font-weight:900;font-size:13px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .ce{position:absolute;bottom:4px;left:4px;right:4px;font-size:11px;font-weight:900;color:#d7263d;background:rgba(255,255,255,.85);border-radius:6px;text-align:center;padding:1px 0}
+.card.r-N .cr{color:#5a6478}
+.card.r-R{border-color:#7ec8ff;background:linear-gradient(160deg,#dff0ff,#9cc8ff 60%,#6aa6f5)}
+.card.r-R .cr{color:#1d4fc4}
+.card.r-SR{border-color:#ffd23f;background:linear-gradient(160deg,#f3e3ff,#c48bff 55%,#8a45e6);color:#2a0f4f}
+.card.r-SR .cr{color:#ffd23f;text-shadow:0 1px 2px #4b1a8a}
+.card.r-SR::after,.card.r-R::after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-60%);animation:cardShine 3.2s ease-in-out infinite;pointer-events:none}
+.card.r-SR::after{animation-duration:2.4s}
+@keyframes cardShine{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.card.r-SSR{border:3px solid transparent;background:linear-gradient(160deg,#fff9e0,#ffe7a8) padding-box,conic-gradient(from var(--a,0deg),#ff4d6d,#ffb347,#ffe66d,#4dd599,#4db8ff,#b25cff,#ff4d6d) border-box;animation:cardIn .35s ease-out backwards,ssrSpin 3s linear infinite;box-shadow:0 0 18px rgba(255,200,80,.85),0 5px 0 rgba(0,0,0,.35)}
+.card.r-SSR .cr{background:linear-gradient(90deg,#ff4d6d,#ffb347,#4dd599,#4db8ff,#b25cff);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:13.5px}
+.card.r-SSR::after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.7) 45%,rgba(180,220,255,.5) 52%,transparent 65%);background-size:250% 250%;animation:holo 2.2s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ssrSpin{to{--a:360deg}}
+@keyframes holo{0%{background-position:100% 100%}100%{background-position:0 0}}
+/* SSR 發動 */
+.ssrfx{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(40,20,80,.55),rgba(5,8,20,.88));animation:fadein .2s;pointer-events:none}
+.ssrfx.out{opacity:0;transition:opacity .3s}
+.ssrfx .ssrray{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(rgba(255,230,120,.22) 0 8deg,transparent 8deg 20deg);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ssrfx .ssrcard{position:relative;width:min(46vw,210px);aspect-ratio:5/7;border-radius:18px;border:5px solid transparent;background:linear-gradient(160deg,#fff9e0,#ffe7a8) padding-box,conic-gradient(from var(--a,0deg),#ff4d6d,#ffb347,#ffe66d,#4dd599,#4db8ff,#b25cff,#ff4d6d) border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#1f2a44;box-shadow:0 0 50px rgba(255,210,90,.95);animation:ssrIn .6s cubic-bezier(.2,1.4,.4,1) both,ssrSpin 1.5s linear infinite}
+@keyframes ssrIn{from{transform:scale(.2) rotateY(180deg);opacity:0}to{transform:none;opacity:1}}
+.ssrfx .ssrcard .cr{position:absolute;top:10px;left:12px;font-weight:900;font-size:22px;background:linear-gradient(90deg,#ff4d6d,#ffb347,#4dd599,#4db8ff,#b25cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ssrfx .ssrcard .ci{font-size:64px}.ssrfx .ssrcard .cn{font-weight:900;font-size:20px;text-align:center;padding:0 10px}
+.ssrfx .ssrtxt{position:relative;font-weight:900;font-size:clamp(26px,6vw,44px);color:#ffe27a;text-shadow:0 0 18px #ff9f1c,0 3px 0 #7a3b00;letter-spacing:.08em;animation:ssrIn .5s .15s both}
+/* 底價感應、實價登錄 */
+.radar{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25);border-radius:10px;padding:5px 9px;color:#fff}
+.radar small{font-weight:800;font-size:12px;white-space:nowrap}
+.radar span{display:flex;gap:3px;flex:1}.radar span i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.radar span i.on:nth-child(1){background:#4dd599}.radar span i.on:nth-child(2){background:#ffe66d}.radar span i.on:nth-child(3){background:#ffb347}.radar span i.on:nth-child(4){background:#ff4d6d}
+.radar b{font-size:12.5px;min-width:46px;text-align:right;white-space:nowrap}
+.radar[data-lv="4"]{border-color:#ff4d6d;animation:radarPulse .8s ease-in-out infinite alternate}
+@keyframes radarPulse{to{box-shadow:0 0 14px rgba(255,77,109,.8)}}
+.rpref{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:rgba(126,224,255,.1);border:1.5px solid rgba(126,224,255,.45);border-radius:10px;padding:5px 9px;color:#fff}
+.rpref span{font-size:12px;font-weight:800;color:#7ee0ff}.rpref b{font-size:14px}.rpref small{font-size:11px;opacity:.75;flex-basis:100%}
+.popcard .rpref,.lvbrief .rpref{background:#eef9ff;color:#1f2a44;border-color:#9fd8f2;margin:6px 0}.popcard .rpref span{color:#1d6f96}
+@media (max-width:700px){
+  html body #mw #md.arena .arstat>.radar,html body #mw #md.arena .arstat>.rpref{display:flex!important}
+  .radar{padding:3px 7px;gap:4px}.radar small{font-size:10.5px}.radar b{font-size:11px;min-width:38px}.radar span i{height:6px}
+  .rpref{padding:3px 7px}.rpref span{font-size:10.5px}.rpref b{font-size:12px}.rpref small{display:none}
+}
+/* 關卡說明 */
+.lvcardrule{margin:6px 0;padding:6px 10px;border-radius:10px;background:#1f2a44;color:#fff;font-size:13px;font-weight:700}
+.lvcardrule b{color:#ffd23f}
+.lvinsp{display:flex;align-items:center;gap:10px;margin:6px 0;padding:8px 10px;border-radius:12px;background:linear-gradient(135deg,#fff3cf,#ffe7a8);border:2px solid #ffd23f}
+.lvinsp span{flex:1;display:flex;flex-direction:column;gap:2px}.lvinsp b{font-size:15px}.lvinsp small{font-size:12px;color:#5a4a00}
+.lvssr{margin:6px 0;padding:6px 10px;border-radius:10px;background:#1f2a44;color:#ffe27a;font-weight:900;font-size:14px;text-align:center}
+.cardrule ol{margin:6px 0 0;padding-left:22px;line-height:1.9;font-size:15px}.cardrule>b{font-size:19px}
+.cardfinal{text-align:center}.cardfinal>b{font-size:22px}.cardfinal p{font-size:16px;margin:8px 0 0}
+.lvbust{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:4px 0 8px}
+.lvbust>b{font-size:24px;color:#d7263d}.lvbust.gu>b{color:#1f2a44}.lvbust span{font-size:15px}.lvbust .flr{background:#1f2a44;color:#ffe27a;border-radius:999px;padding:4px 14px;font-weight:800}.lvbust small{color:#5a6278}
+.floorrev{text-align:center;margin:4px auto 6px;background:#1f2a44;color:#ffe27a;border-radius:999px;padding:4px 14px;font-weight:800;width:max-content;max-width:100%}
+/* 手機：手牌 */
+@media (max-width:700px){
+  #md.cardui .cmd{padding:4px 5px 6px!important;gap:3px}
+  .handbar{min-height:30px;gap:5px}.handbar .hbinfo{font-size:12px;gap:4px}.handbar .hbinfo b{font-size:13px}.handbar .hbinfo small{font-size:11px}
+  .handbar button{font-size:12px;padding:3px 8px}.handbar .hbplay{font-size:14px;padding:5px 14px}.handbar .hbr{font-size:11px;padding:1px 7px}
+  .hand{gap:5px;padding:8px 0 0}
+  .card{flex:1 1 0;border-radius:9px;border-width:2px;padding:13px 3px 16px}
+  .card .ci{font-size:22px}.card .cn{font-size:10.5px}.card .cr{font-size:10px;top:3px;left:4px}.card.r-SSR .cr{font-size:11px}.card .ce{font-size:9.5px;bottom:3px}
+  .card.sel{transform:translateY(-10px) scale(1.05)}
+}
+html.lite .card::after,html.lite .ssrfx .ssrray{display:none}html.lite .card{animation:none}
+
+#md.cardui .cmd .hand{flex:1 1 auto;align-items:center}
+
+html body #mw #md.arena .arstat>.radar.radar.radar,html body #mw #md.arena .arstat>.rpref.rpref.rpref{display:flex!important;flex:none!important}
+@media (max-height:500px){ html body #mw #md.arena .arstat>.rpref.rpref.rpref{display:none!important} }
+@media (max-width:700px){ html body #mw #md.arena .arstat>.rpref.rpref.rpref{flex-wrap:nowrap!important} }
+
+@media (max-height:500px){ .lvbrief .rpref{display:none!important} .lvbrief>p{font-size:12.5px;line-height:1.45;margin:2px 0} .lvcardrule{padding:3px 8px;font-size:12px;margin:3px 0} .lvinsp{padding:4px 8px;margin:3px 0} .lvinsp b{font-size:13.5px} .lvbrief .lvstar{margin:2px 0} .lvbrief .lvdef{margin:3px 0!important} }
+
+@media (max-height:500px){ .lvbrief:has(.lvdef)>p:first-of-type{display:none} }
+
+.lc .rpline{font-size:11.5px;font-weight:700;color:#1d6f96;margin:-2px 0 2px}
+#md:not(.arena) .rpref{background:#eef9ff;color:#1f2a44;border-color:#9fd8f2}#md:not(.arena) .rpref span{color:#1d6f96}
+
+html body #mw #md.arena.cardui .cmd{overflow:hidden!important}
+
+@media (max-height:500px){ .lvbust{gap:2px;margin:2px 0 4px} .lvbust>b{font-size:19px} .lvbust span{font-size:13.5px} .lvbust small{display:none} .lvclear .lvstars i{font-size:30px} .lvclear .lvtag{font-size:16px} .floorrev{padding:2px 12px;margin:2px auto} }
+
+@media (max-width:700px){
+  #md.cardui .cmd .hand{align-items:stretch;padding-top:12px;min-height:0}
+  #md.cardui .cmd .hand .card{aspect-ratio:auto;max-height:150px;min-height:92px;align-self:center;height:100%}
+  #md.cardui .cmd .hand .card .ci{font-size:28px}
+  #md.cardui .cmd .hand .card .cn{font-size:12px}
+  #md.cardui .cmd .hand .card .ce{font-size:10.5px;padding:2px 0}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
@@ -3761,7 +3890,7 @@ function listCard(L){
   const unit = unitExPark(L); const blocked = S.blocked[L.id] && S.blocked[L.id]>S.t;
   return `<button class="lc" data-listing="${L.id}">${bldgArt(L)}<div>
     <h4>${esc(L.road)} ${L.type}</h4>
-    <div class="price n">${W(L.ask)}<small>萬</small></div>
+    <div class="price n">${W(L.ask)}<small>萬</small></div>${rrOn()?`<div class="rpline">📊 實價 ${W(realRef(L).lo)}～${W(realRef(L).hi)} 萬</div>`:''}
     <div class="meta"><span class="n">${unit.toFixed(1)}</span> 萬/坪・${L.ping} 坪・屋齡 ${L.age} 年・${L.type==='透天'?L.total+'層':L.floor+'/'+L.total+'樓'}</div>
     <div class="tags"><span class="tag">${L.rooms}</span>${L.parking?'<span class="tag">含車位</span>':''}${L.custom?'<span class="tag" style="background:#8a5cc7;color:#fff">✏️ 自訂</span>':''}<span class="tag ${L.agent?'':'yel'}">${L.agent?'仲介代銷':'屋主自售'}</span>${S.seen[L.id]?'<span class="tag grn">已看屋</span>':''}${blocked?'<span class="tag red">屋主拒絕往來</span>':''}</div></div>
     <span class="stamp">售</span></button>`;
@@ -4212,7 +4341,7 @@ function openListing(id){
     <div class="two"><div>${mapHTML(L.ck, L.di, false, L.road)}<p class="meta" style="margin:4px 0 0">物件位置：${esc(cityName(L)+L.road)}一帶（虛構物件，與實際建物無關）</p></div>
     <div><div class="meetrow"><span class="meta">這間物件你會面對：</span>${fig(sellerLook(L), '屋主 '+L.seller.name, '', 52)}${L.agent?fig(agentLook(L.id), '仲介 '+agentLook(L.id).name, '', 52):''}</div><div class="price n" style="font-size:40px">${W(L.ask)}<small>萬</small></div>
       <table class="t"><tr><td>權狀坪數</td><td>${L.ping} 坪（室內約 ${inPing(L)} 坪）</td></tr><tr><td>開價單價${L.parking?'（不含車位）':''}</td><td>${unitExPark(L).toFixed(1)} 萬/坪</td></tr><tr><td>類型／屋齡</td><td>${L.type}・${L.age} 年</td></tr><tr><td>樓層</td><td>${L.type==='透天'?`${L.total} 層透天`:`${L.floor} 樓／共 ${L.total} 樓`}</td></tr><tr><td>格局</td><td>${L.rooms}</td></tr><tr><td>車位</td><td>${L.parking?'坡道平面車位':'無'}</td></tr>
-      <tr><td>區域均價</td><td>${unit.toFixed(1)} 萬/坪</td></tr><tr><td>參考行情區間（近似）</td><td>${W(v*0.95)}～${W(v*1.04)} 萬</td></tr></table></div></div>
+      <tr><td>區域均價</td><td>${unit.toFixed(1)} 萬/坪</td></tr><tr><td>${rrOn()?'📊 實價登錄參考（模擬）':'參考行情區間（近似）'}</td><td>${W(v*0.95)}～${W(v*1.04)} 萬</td></tr></table></div></div>
     <h3 style="margin:16px 0 6px">看屋紀錄</h3>
     ${seen?(()=>{ const vv=S.seen[id]; const P2=PERS[L.seller.pers]; const ki=knownIssues(L); const resv = vv&&vv.res ? vv.res : null; const c = resv?countSt(resv):null;
       return `<div class="note"><b>屋主：${L.seller.name}（${L.seller.age}歲）</b>・個性印象：<b>${P2.label}</b>，${P2.desc}。<br>賣屋原因：${L.seller.reason}。${vv&&vv.visits?`<br>看屋紀錄：${vv.visits.map(x=>`${VIEW_TIMES[x.time]}（${x.weather}天）`).join('、')}`:''}
@@ -4281,7 +4410,7 @@ function openNego(id){
     <div class="pricebox"><div class="meta">屋主原開價</div><div class="n orig">${W(L.ask)} 萬</div><div class="meta" style="margin-top:4px">屋主目前開價</div><div class="bigprice n" id="askNow"></div><div class="cut" id="askCut"></div></div>
     ${L.agent?`<div class="feebox" id="feeBox"></div>`:''}
     <div><div class="meta">你上次出價</div><div class="n" style="font-size:22px" id="offNow"></div></div>
-    <div class="note">參考行情：${W(valueOf(L)*0.95)}～${W(valueOf(L)*1.04)} 萬<br>你的現金：${W(S.cash)} 萬</div>
+    <div class="note">${rrOn()?'📊 實價登錄參考':'參考行情'}：${W(valueOf(L)*0.95)}～${W(valueOf(L)*1.04)} 萬<br>你的現金：${W(S.cash)} 萬</div>
     <div class="warn" id="rivalBox" style="display:none"></div>
     ${SAMPLE?`<label class="meta" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="aiTog" ${aiOn?'checked':''}> 使用 AI 對談</label>`:''}
     <details class="note"><summary><b>話術小抄</b></summary>
@@ -4317,13 +4446,14 @@ function openNego(id){
       const lo = Math.round(valueOf(L)*0.95/10000), gap = N.lastOffer ? N.lastAsk-N.lastOffer : 0; let t='', pulse=false;
       if (N.done) t = '';
       else if (N.mood<=30) t = '😠 屋主快生氣了！換個溫和的說法（稱讚房子、表達自住誠意），或把出價拉近一點。';
-      else if (N.rival) t = '⚠️ 對方說已經有人下斡旋：可以加價、按「要求出示斡旋書」，或賭它只是話術。';
-      else if (!N.lastOffer && !N.round) { t = '👉 第一步：先點上面的話術或自己打字跟屋主聊，接著在右邊黃色框「💰 你的出價」填金額，按送出。'; }
-      else if (!N.lastOffer && (N.noOff||0)>=2) { t = `💡 聊得差不多了，該出價了！參考行情下緣約 ${lo.toLocaleString()} 萬，可以從這附近開始，填在右邊黃色框。`; pulse=true; }
-      else if (!N.lastOffer) t = '💡 想出價就在右邊黃色框填金額（萬）再送出；也可以繼續用話術，讓屋主降價。';
-      else if (gap <= L.ask*0.02) t = `🤏 只差 ${W(gap)} 萬了！可以試「各退一步取中間」，或直接按「接受屋主開價」。`;
-      else t = `🔁 屋主開價 ${W(N.lastAsk)} 萬、你出 ${W(N.lastOffer)} 萬，還差 ${W(gap)} 萬。可以加一點價、換個話術說服，或接受開價。`;
-      { const ph = N.phase||'talk'; if (N.mood>30 && !N.rival) t = ph==='talk' ? '🗣️ 話術環節：選一招話術出招（下方有建議招式）。命中屋主個性會觸發會心一擊！' : (N.tier==='crit' ? '🔥 會心一擊！現在出價屋主可能大幅降價，可以砍深一點。' : N.tier==='hit' ? '💥 普通命中：這次出價屋主會小幅讓價。' : '😐 剛剛的話術沒效，這次出價屋主降價機率很低。建議按「🗣️ 不出價，繼續話術」。'); pulse = ph==='offer' && N.tier!=='miss'; }
+      else if (N.rival) t = '⚠️ 有人下斡旋？可要求出示斡旋書';
+      else if (!N.lastOffer && !N.round) { t = '👉 先選一招話術'; }
+      else if (!N.lastOffer && (N.noOff||0)>=2) { t = `💡 該出價了！行情下緣約 ${lo.toLocaleString()} 萬`; pulse=true; }
+      else if (!N.lastOffer) t = '💡 讓屋主動搖，再出價';
+      else if (gap <= L.ask*0.02) t = `🤏 只差 ${W(gap)} 萬！`;
+      else t = `🔁 還差 ${W(gap)} 萬`;
+      { const ph = N.phase||'talk'; if (N.mood>30 && !N.rival) t = ph==='talk' ? (gap>0 && N.lastOffer ? `🗣️ 選話術・還差 ${W(gap)} 萬` : '🗣️ 選一招話術') : (N.tier==='crit' ? '🔥 會心一擊！可以砍深一點' : N.tier==='hit' ? '💥 命中：這次出價會小讓' : '😐 沒命中：建議先追加話術'); pulse = ph==='offer' && N.tier!=='miss'; }
+      if (N.cards && !N.done) t = (N.cards.r||0) >= CARD_MAXR ? '⏰ 8 回合到了：成交或放棄' : N.radar>=4 ? '⚠️ 非常接近底線，見好就收？' : N.rival ? `⚠️ 有其他買方，剩 ${N.rival.turns} 回合` : '🃏 出牌殺價・覺得夠了就成交';
       hb.textContent = t; hb.style.display = t?'':'none'; ob && ob.classList.toggle('pulse', pulse);
     }
   };
@@ -4435,6 +4565,8 @@ function openNego(id){
   md.dataset.lid = L.id;
   battleize(md, 'nego', 'agency');
   if (N.agreed) md.querySelectorAll('.fig.foe').forEach(f=>{ f.dataset.lockExpr='1'; setExpr(f,'happy'); });
+  if (!N.agreed && !N.done) cardBuyInit({md, L, N, bubble, bubble0, upd, evc});
+  rprefInsert(md, L);
 }
 
 // ======================= 真實議價：突發狀況／對方反問／察言觀色 =======================
@@ -4610,7 +4742,7 @@ function evShow(c, E){
   const tag = /打電話|門鈴|刻痕/.test(line) ? '🎭 突發狀況' : /\?|？/.test(line) ? '💬 對方問你' : '🎭 談判轉折';
   const d = document.createElement('div'); d.className = 'evcard'; d.setAttribute('role','dialog');
   d.innerHTML = `<div class="evin"><div class="evtag">${tag}</div><div class="evwho"><b>${esc(sp)}</b><span>「${esc(line.replace(/^【仲介】/,''))}」</span></div><div class="evq">你會怎麼回應？</div>
-    <div class="evopts">${E.opts.map((o,i)=>`<button type="button" data-eo="${i}"><b>${esc(o.l)}</b><small>「${esc(o.me(c))}」</small></button>`).join('')}</div></div>`;
+    <div class="evopts">${E.opts.map((o,i)=>`<button type="button" data-eo="${i}"><b>${esc(o.l)}</b></button>`).join('')}</div></div>`;
   md.appendChild(d); sfx('page');
   c.say('them', line);
   d.querySelectorAll('[data-eo]').forEach(b=>b.onclick = () => { if (d.dataset.done) return; d.dataset.done = '1'; sfx('click'); d.remove(); evPick(c, E, E.opts[+b.dataset.eo]); });
@@ -4625,9 +4757,9 @@ function evPick(c, E, o){
   if (fx.pers){ c.pers(fx.pers); out.push(fx.pers>0 ? '說服力 ▲' : '說服力 ▼'); }
   if (fx.cut){ const d = c.cut(fx.cut); if (d>0) out.push(`屋主讓價 ${W(d)} 萬`); }
   if (fx.raise){ const d = c.raise(fx.raise); if (d>0) out.push(`買方加價 ${W(d)} 萬`); }
-  if (fx.tier){ c.tier(fx.tier); out.push(fx.tier==='crit' ? '🔥 會心一擊：下次出價對方可能大幅讓步' : '💥 對方動搖：下次出價會讓步'); }
-  c.say('sys', (r.note||'') + (out.length ? `（${out.join('・')}）` : ''));
+  if (fx.tier){ c.tier(fx.tier); out.push(fx.tier==='crit' ? '🔥 會心一擊' : '💥 對方動搖'); }
   const good = (fx.mood||0)>0 || (fx.pers||0)>0 || fx.cut || fx.raise || fx.tier, bad = (fx.mood||0)<0 || (fx.pers||0)<0;
+  c.say('sys', (out.length ? `${good&&!bad?'👍':bad&&!good?'👎':'🤝'} ${out.join('・')}。` : '') + (r.note||''));
   stageFx(c.md, 'foe', good && !bad ? 'happy' : bad && !good ? 'angry' : '', good && !bad ? '👍' : bad && !good ? '👎' : '…', good && !bad ? '#17805a' : bad && !good ? '#d7263d' : '#6f6a60');
   c.upd(); save();
 }
@@ -4643,29 +4775,253 @@ function evMaybe(c){
   st.evUsed[E.id] = 1; st.evN++; st.evAt = r;
   const r0 = r; setTimeout(()=>evWait(c.md, ()=>{ if (st.done || (st.round||0)!==r0 || !c.md.isConnected) return; evShow(c, E); }), 1100);
 }
+function shortSys(t){
+  t = String(t||'').replace(/\s+/g,' ').trim();
+  let s = (t.match(/^.{1,26}?[！!？?。]/)||[t])[0];
+  s = s.split(/——|：|（|\(/)[0].trim().replace(/[。]$/,'');
+  if ([...s.replace(/[\p{Extended_Pictographic}️\s]/gu,'')].length < 2) return '';
+  return s.length > 24 ? s.slice(0,23)+'…' : s;
+}
 function tellBuy(c, offered){
   const N = c.N; if (N.done || !offered || Math.random() > 0.75) return;
   const res = effReserve(c.L, N), d = (res - N.lastOffer)/res, ag = c.ag;
   let t = d > 0.07 ? sayOne(ag?TELL_BUY.agFar:TELL_BUY.far, N) : d > 0.025 ? sayOne(ag?TELL_BUY.agMid:TELL_BUY.mid, N) : sayOne(ag?TELL_BUY.agNear:TELL_BUY.near, N);
   if ((N.lastAsk - res)/res < 0.015 && d <= 0.07) t += ' ' + TELL_BUY.firm[0];
-  c.say('sys', '👀 察言觀色：' + t);
+  c.say('sys', `👀 ${d > 0.07 ? '差距還很大' : d > 0.025 ? '對方有在考慮' : '很接近底線了'}！` + t);
 }
 function tellSell(c){
   const B = c.B; if (B.done || (B.phase||'talk')!=='talk' || Math.random() > 0.6) return;
   const mx = c.max(), g = (mx - B.offer)/mx;
-  c.say('sys', '👀 察言觀色：' + sayOne(g > 0.05 ? TELL_SELL.room : g > 0.015 ? TELL_SELL.mid : TELL_SELL.top, B));
+  c.say('sys', `👀 ${g > 0.05 ? '買方還有預算' : g > 0.015 ? '快到買方預算了' : '買方到頂了'}！` + sayOne(g > 0.05 ? TELL_SELL.room : g > 0.015 ? TELL_SELL.mid : TELL_SELL.top, B));
+}
+
+// ======================= 卡牌議價：話術卡 N／R／SR／SSR =======================
+const RAR_ORDER = ['N','R','SR','SSR'];
+const RAR_INFO = {N:{t:'普通',fx:'基本話術'}, R:{t:'稀有',fx:'讓價較多'}, SR:{t:'超稀有',fx:'強力・易會心'}, SSR:{t:'驗屋王牌',fx:'必定會心一擊'}};
+const CARD_RAR = {
+  buy:{SR:['callbluff','appraisal','inspect','history','deposit','cash'], R:['data','market','compare','terms','payterms','flexmove','rentback','split','reno','issue','fees','needhome','trust','patience']},
+  sell:{SR:['honest','docs','checklist','data','rentyield'], R:['condition','reno','location','community','revisit','flexpay','giveaway','parking','quiet','anytime']},
+  bank:{SR:['compare','payroll','assets','profession'], R:['stable','relation','lowltv','autopay','feewaive','grace','longer','guarantor','coborrow','shorter']}
+};
+const RAR_POW = {N:0.11, R:0.15, SR:0.21, SSR:0.3};
+const RAR_W = {N:6, R:3.4, SR:1.5, SSR:0};
+const RAR_SCALE = {N:1, R:1.25, SR:1.5, SSR:2};
+function cardRar(kind, id){ if (kind==='buy' && /^s_/.test(id)) return 'SR'; const t = CARD_RAR[kind]||{}; for (const r of ['SR','R']) if ((t[r]||[]).includes(id)) return r; return 'N'; }
+function cardRuleOnce(){ let seen = false; try{ seen = localStorage.getItem('intern-cardrule')==='1'; localStorage.setItem('intern-cardrule','1'); }catch(e){} return !seen; }
+function cardRuleHTML(){ return `<div class="cardrule"><b>🃏 卡牌議價</b><ol><li>出一張話術卡，屋主就會降價</li><li>稀有度 <i class="rb r-N">N</i>＜<i class="rb r-R">R</i>＜<i class="rb r-SR">SR</i>＜<i class="rb r-SSR">SSR</i>，越稀有越強</li><li>開談前先驗屋，就能拿到 <i class="rb r-SSR">SSR</i></li><li>價格壓到<b>低於屋主心中底價</b> → 買賣告吹</li><li>覺得夠了，就按「成交」</li></ol></div>`; }
+function weightedDraw(ids, kind){ const tot = ids.reduce((a,id)=>a+RAR_W[cardRar(kind,id)],0); let x = Math.random()*tot; for (let i=0;i<ids.length;i++){ x -= RAR_W[cardRar(kind,ids[i])]; if (x<=0) return i; } return ids.length-1; }
+function cardFaceHTML(c, i, est){
+  return `<button type="button" class="card r-${c.rar}" data-ci="${i}"><span class="cr">${c.rar}</span><span class="ci">${c.icon}</span><span class="cn">${esc(c.label)}</span>${est?`<span class="ce">${est}</span>`:''}</button>`;
+}
+function ssrFx(md, c, done){
+  const d = document.createElement('div'); d.className = 'ssrfx'; d.setAttribute('aria-hidden','true');
+  d.innerHTML = `<div class="ssrray"></div><div class="ssrcard"><span class="cr">SSR</span><span class="ci">${c.icon}</span><span class="cn">${esc(c.label)}</span></div><div class="ssrtxt">SSR 發動！</div>`;
+  md.appendChild(d); sfx('crit'); const t = REDUCE() || document.documentElement.classList.contains('lite') ? 500 : 1150;
+  setTimeout(()=>{ d.classList.add('out'); setTimeout(()=>d.remove(), 350); done && done(); }, t);
+}
+// ---- 通用手牌介面（買屋／賣屋／房貸）----
+function cardsUI(md, o){
+  const wrap = md.querySelector('.cmd'); if (!wrap) return null;
+  md.classList.add('cardui');
+  const st = o.state; st.hand = st.hand || []; st.mull = st.mull ?? 2;
+  let bar = wrap.querySelector('.handbar'), hand = wrap.querySelector('.hand');
+  if (!hand){
+    bar = document.createElement('div'); bar.className = 'handbar';
+    hand = document.createElement('div'); hand.className = 'hand';
+    wrap.appendChild(bar); wrap.appendChild(hand);
+  }
+  let sel = -1;
+  const api = {};
+  const deckLeft = () => o.deck().filter(id=>!st.hand.some(h=>h.id===id)).length;
+  api.refill = () => {
+    st.hand = st.hand.filter(h=>o.valid(h));
+    o.inject && o.inject(st.hand);
+    const pool = o.deck().filter(id=>!st.hand.some(h=>h.id===id));
+    while (st.hand.length < 5 && pool.length){ const i = weightedDraw(pool, o.kind); const id = pool.splice(i,1)[0]; st.hand.push(o.make(id)); }
+    st.hand.sort((a,b)=>RAR_ORDER.indexOf(b.rar)-RAR_ORDER.indexOf(a.rar));
+  };
+  api.render = () => {
+    const show = o.show();
+    wrap.classList.toggle('handoff', !show);
+    hand.innerHTML = st.hand.map((c,i)=>cardFaceHTML(c, i, o.est ? o.est(c) : '')).join('') + (st.hand.length ? '' : '<p class="handempty">牌用完了：按「成交」或「放棄」</p>');
+    const c = st.hand[sel];
+    bar.innerHTML = c
+      ? `<span class="hbinfo"><i class="rb r-${c.rar}">${c.rar}</i><b>${esc(c.label)}</b><small>${RAR_INFO[c.rar].fx}</small></span><button type="button" class="hbplay">出牌 ▶</button>`
+      : `<span class="hbinfo">${o.badge ? `<em class="hbr">${o.badge()}</em>` : ''}<small>點卡片再按出牌</small></span><button type="button" class="hbmull" ${st.mull>0 && st.hand.length?'':'disabled'}>🔄 換牌 ${st.mull}</button><span class="hbdeck">🂠 ${deckLeft()}</span><button type="button" class="hblog">📜</button>`;
+    hand.querySelectorAll('.card').forEach(b=>b.onclick = () => { const i = +b.dataset.ci; if (i===sel){ api.play(i); return; } sel = i; sfx('click'); api.render(); });
+    hand.querySelectorAll('.card').forEach((b,i)=>b.classList.toggle('sel', i===sel));
+    const pb = bar.querySelector('.hbplay'); if (pb) pb.onclick = () => api.play(sel);
+    const mb = bar.querySelector('.hbmull'); if (mb) mb.onclick = () => { if (st.mull<=0) return; st.mull--; sfx('page'); const keep = st.hand.filter(h=>h.rar==='SSR' || h.pin); st.hand = keep; api.refill(); sel = -1; api.render(); save(); };
+    const lb = bar.querySelector('.hblog'); if (lb) lb.onclick = () => { const dr = md.querySelector('.logdrawer'), ch = md.querySelector('#chat'); dr && dr.classList.toggle('open'); if (ch) ch.scrollTop = ch.scrollHeight; };
+  };
+  let busy = false;
+  api.play = (i) => {
+    const c = st.hand[i]; if (!c || busy || !o.show()) return;
+    busy = true; sel = -1; st.hand.splice(i,1); api.render();
+    md._flushNarr && md._flushNarr();
+    const go = () => { try{ o.play(c); } finally { busy = false; setTimeout(()=>{ api.refill(); api.render(); }, 250); } };
+    if (c.rar==='SSR') ssrFx(md, c, go); else { sfx('click'); go(); }
+  };
+  api.refresh = () => { api.refill(); api.render(); };
+  api.refresh();
+  return api;
+}
+// ---- 買屋：卡牌議價引擎（壓過底價就告吹）----
+function cardFloor(L, N){ return Math.max(Math.round(L.ask*0.78), effReserve(L,N) - Math.min(N.floorAdj||0, Math.round(L.ask*0.08))); }
+function cardBuyInit(x){
+  const {md, L, N, bubble, bubble0, upd, evc} = x;
+  md.classList.add('cardmode');
+  N.cards = N.cards || {hand:[], mull:2}; N.q = null;
+  const issues = () => (L.issues ? foundIssues(L) : []).filter(it=>L.report && L.report.some(r=>r.id===it.id && (r.st==='bad'||r.st==='warn')) && !N.used['issueC:'+it.id]);
+  const allIds = () => SELLER_T.map(t=>t.id).filter(id=>tacAvail(id, L) && !N.used[id] && (id!=='issue' || knownIssues(L).length || (L.report && L.report.length)));
+  const make = (id) => { const c = catOf(id); return {id, rar:cardRar('buy', id), icon:c?c[1]:'💬', label:tLabel(SELLER_T,id)}; };
+  N.phase = 'talk'; N.tier = null;
+  if (!N.cards.g0) N.cards.g0 = Math.max(L.ask - cardFloor(L, N), Math.round(L.ask*0.03));
+  const ui = cardsUI(md, {kind:'buy', state:N.cards, deck:allIds, make, show:()=>!N.done && (N.cards.r||0) < CARD_MAXR, badge:()=>`回合 ${Math.min(CARD_MAXR,(N.cards.r||0)+1)}/${CARD_MAXR}`,
+    valid:h=> h.iss ? !N.used['issueC:'+h.iss] : h.id.startsWith('s_') ? !N.used[h.id] : !N.used[h.id],
+    inject:(hand)=>{
+      issues().slice(0,3).forEach(it=>{ if (!hand.some(h=>h.iss===it.id)){ if (hand.length>=5){ let k = hand.findIndex(h=>h.rar==='N' && !h.pin); if (k<0) k = hand.findIndex(h=>h.rar==='R' && !h.pin); if (k<0) return; hand.splice(k,1); } hand.push({id:'iss:'+it.id, iss:it.id, rar:'SSR', icon:it.icon||'🔍', label:it.name, cost:it.cost}); } });
+      if (N.rival && !N.used.callbluff && !hand.some(h=>h.id==='callbluff')){ if (hand.length>=5){ const k = hand.findIndex(h=>h.rar!=='SSR' && !h.pin); if (k>=0) hand.splice(k,1); } hand.push({id:'callbluff', rar:'SR', icon:'🛡️', label:tLabel(SELLER_T,'callbluff'), pin:true}); }
+      const sp = sugTactics(L, N).find(o=>o.tag==='反制' && /^s_|callbluff/.test(o.id));
+      if (sp && !hand.some(h=>h.id===sp.id) && !N.used[sp.id]){ if (hand.length>=5){ const k = hand.findIndex(h=>h.rar==='N'); if (k>=0) hand.splice(k,1); else hand.pop(); } const spy = NEGO_SPY.find(s=>s.id===sp.id); hand.push({id:sp.id, rar:'SR', icon:'🛡️', label:spy ? spy.label : tLabel(SELLER_T, sp.id), pin:true}); }
+    },
+    est:(c)=>{ const e = Math.max(N.cards.g0*RAR_POW[c.rar], c.cost ? c.cost*1.2 : 0); return `−${W(e)}萬`; },
+    play:(c)=>cardBuyPlay(x, c)});
+  md._cards = ui;
+  evc.tier = t => { N.cardBoost = t==='crit' ? 2 : 1.5; };
+  // 底價感應
+  const side = md.querySelector('.nego .side'), g = side && side.querySelector('.gainbar');
+  if (side && !side.querySelector('.radar')){ const r = document.createElement('div'); r.className = 'radar'; r.innerHTML = `<small>🎯 底價感應</small><span><i></i><i></i><i></i><i></i></span><b>？</b>`; (g||side.firstChild) ? (g ? g.after(r) : side.prepend(r)) : side.appendChild(r); }
+  cardRadar(md, L, N, true);
+  upd();
+  const ab = md.querySelector('#acceptAsk'); if (ab) ab.textContent = `🤝 成交 ${W(N.lastAsk)} 萬`;
+  if (cardRuleOnce()) setTimeout(()=>{ if (!document.querySelector('.popov')) popPanel(cardRuleHTML(), [['開始出牌！','red',()=>{}]]); }, 900);
+}
+function cardRadar(md, L, N, init){
+  const r = md.querySelector('.radar'); if (!r) return;
+  if (init && !N.radar){ r.querySelector('b').textContent = '？'; return; }
+  const lv = N.radar||0, lab = ['？','還很遠','有空間','快到了','危險！'][lv];
+  r.querySelectorAll('span i').forEach((x,i)=>x.classList.toggle('on', i<lv)); r.querySelector('b').textContent = lab; r.dataset.lv = lv;
+}
+function cardBuyPlay(x, c){
+  const {md, L, N, bubble, upd, evc} = x;
+  if (N.done || (N.cards.r||0) >= CARD_MAXR) return;
+  N.cards.r = (N.cards.r||0) + 1;
+  const it = c.iss ? foundIssues(L).find(i=>i.id===c.iss) : null;
+  const text = it ? issueLine(it) : negoTacText(c.id, L);
+  bubble('me', text); N.hist.push({who:'me', text}); N.round++;
+  stageFx(md,'me','atkR');
+  if (c.id==='callbluff') resolveBluff(L, N, bubble);
+  if (it) N.used['issueC:'+it.id] = true;
+  const r = sellerLocal(L, N, text, 0);
+  N.mood = clamp(N.mood + r.mood - 2, -10, 100);
+  N.persuade = Math.min(8, N.persuade + (r.persuade||0));
+  if (N.mood <= 0){ applySeller(L, N, {...r, mood:0, persuade:0, decision:'walkaway'}, 0, bubble); cardEnd(md, L, N); return; }
+  N.hist.push({who:'them', text:r.reply}); bubble('them', r.reply);
+  const tl = (N.tlog||[]).filter(t=>t.r===N.round), nowH = tl.map(t=>t.h);
+  const like = tl.some(t=>t.why==='like'), dis = tl.some(t=>t.why==='dislike'), bad = tl.some(t=>t.why==='liar'||t.why==='repeat');
+  const combo = findCombo(N, nowH); N.comboSeen = N.comboSeen||{}; nowH.forEach(h=>{ N.comboSeen[h] = N.round; });
+  let mult = like ? 1.4 : dis ? 0.2 : 0.8 + Math.random()*0.4;
+  if (bad) mult = 0; if (r.spy==='hit') mult = Math.max(mult, 1.8); if (r.spy==='miss') mult = 0.3;
+  let crit = false;
+  if (c.rar==='SSR') crit = true;
+  else if (combo && !dis) crit = true;
+  else if (like && Math.random() < CRIT_CH[negoDiff(L)] * ({N:0.85, R:1, SR:1.3}[c.rar]||1)) crit = true;
+  if (c.rar==='SSR') mult = 0.9 + Math.random()*0.2;
+  if (crit && c.rar!=='SSR'){ mult *= 1.5; N.floorAdj = (N.floorAdj||0) + Math.round(L.ask*0.012/10000)*10000; }
+  if (N.mood < 30) mult *= 0.6;
+  if (N.cardBoost){ mult *= N.cardBoost; N.cardBoost = 0; }
+  let cut = N.cards.g0 * RAR_POW[c.rar] * mult;
+  if (it){ cut = Math.max(cut, (it.cost||0)*1.2); if (c.rar==='SSR') N.floorAdj = (N.floorAdj||0) + Math.round((it.cost||0)*0.9/10000)*10000; }
+  cut = Math.round(cut/10000)*10000;
+  const floor = cardFloor(L, N), next = N.lastAsk - cut;
+  if (cut <= 0){ bubble('sys', dis ? '😠 踩到地雷！屋主完全不讓價。' : bad ? '😐 這招沒用，屋主不讓價。' : '😐 屋主不為所動。'); stageFx(md,'foe','','MISS','#6f6a60'); }
+  else if (next < floor){ cardBust(md, L, N, next, floor, bubble); return; }
+  else {
+    N.lastAsk = next;
+    bubble('sys', `💸 屋主讓價 ${W(cut)} 萬 → ${W(next)} 萬`);
+    if (crit){ const P0 = PERS[L.seller.pers]; setTimeout(()=>critFx(md, combo && c.rar!=='SSR' ? {combo:true, tac:combo.name, sub:combo.desc, tip:`🔥 連段成功！屋主讓價 ${W(cut)} 萬`, bonus:`底價也跟著鬆動了`} : {tac:c.label, sub:c.rar==='SSR' ? '驗屋報告就是最硬的證據' : `正中「${P0.label}」屋主的弱點`, tip:`🔥 屋主大幅讓價 ${W(cut)} 萬`, bonus:'底價也跟著鬆動了'}), 300); }
+    else setTimeout(()=>{ stageFx(md,'foe','hit',`−${W(cut)}萬`, like ? '#e07a00' : '#3a4258'); }, 300);
+  }
+  // 底價感應（帶一點誤差）
+  { const d = (N.lastAsk - floor)/floor + (Math.random()-0.5)*0.008; N.radar = d > 0.06 ? 1 : d > 0.03 ? 2 : d > 0.012 ? 3 : 4; cardRadar(md, L, N);
+    if (Math.random() < 0.7) bubble('sys', `👀 ${['','差距還很大','還有空間','快到底線了','非常接近底線！'][N.radar]}！${sayOne(N.radar>=3 ? (L.agent?TELL_BUY.agNear:TELL_BUY.near) : N.radar===2 ? (L.agent?TELL_BUY.agMid:TELL_BUY.mid) : (L.agent?TELL_BUY.agFar:TELL_BUY.far), N)}`); }
+  // 對方的話術與競爭者
+  if (!N.done){
+    N.usedP = N.usedP || {};
+    if (Math.random() < 0.25){ const left = Object.keys(PRESSURE).filter(k=>k!=='plea' && !N.usedP[k] && !(k==='rival'&&N.rival) && (L.agent || !(k.startsWith('agent')||['nightview','govquota','gapfee'].includes(k)))); if (left.length){ const code = pick(left); N.usedP[code] = true; bubble('them', pressureLine(L, code)); bubble('sys', trickHint(L, code)); if (code==='rival' && !N.rival) N.rival = {real:!L.custom && !L.level && Math.random()<0.35, turns:4, fresh:true}; } }
+    if (N.rival){ if (N.rival.fresh) N.rival.fresh = false; else if (--N.rival.turns<=0){
+      if (N.rival.real){ N.done = true; S.listings = S.listings.filter(y=>y.id!==L.id); bubble('sys','另一組買方已經先簽約，這間房子賣掉了。'); addLog(`${titleOf(L)} 被其他買方搶先簽約。`); if (L.level) levelSnatched(L); cardEnd(md, L, N); return; }
+      N.rival = null; bubble('sys','「另一組買方」後來就沒了下文。'); }
+      else { const rb = md.querySelector('#rivalBox'); if (rb && N.rival) rb.textContent = `⚠️ 有其他買方在談，剩 ${N.rival.turns} 回合`; } }
+  }
+  upd(); save();
+  const ab = md.querySelector('#acceptAsk'); if (ab) ab.textContent = `🤝 成交 ${W(N.lastAsk)} 萬`;
+  if (!N.done && N.cards.r >= CARD_MAXR) cardFinal(md, L, N, bubble);
+  else if (!N.done) evMaybe(evc);
+}
+const CARD_MAXR = 8;
+function cardFinal(md, L, N, bubble){
+  if (N.cards.finalShown) return; N.cards.finalShown = true;
+  bubble('them', L.agent ? `【仲介】屋主說談很久了，最後就 ${W(N.lastAsk)} 萬，要就成交，不要就算了。` : `我們談很久了。最後就 ${W(N.lastAsk)} 萬，要就成交，不要就算了。`);
+  md._cards && md._cards.render();
+  setTimeout(()=>{ if (N.done || !md.isConnected) return; const ov = popPanel(`<div class="cardfinal"><b>⏰ 8 回合到了</b><p>屋主的最後價格：<b>${W(N.lastAsk)} 萬</b></p></div>`, [['🚪 放棄','ghost',()=>cardGiveUp(md, L, N, bubble)],[`🤝 成交 ${W(N.lastAsk)} 萬`,'red',()=>{ const ab = md.querySelector('#acceptAsk'); ab && ab.click(); }]]); ov.addEventListener('click', e=>{ if (e.target===ov) e.stopImmediatePropagation(); }, true); }, 1400);
+}
+function cardGiveUp(md, L, N, bubble){
+  if (N.done) return; N.done = true; N.gaveUp = true; debSnap(L, N, 0, 'quit');
+  bubble('me', '我再考慮看看，謝謝。'); cardEnd(md, L, N);
+  const f = cardFloor(L, N);
+  const head = `<div class="lvbust gu"><b>🚪 你放棄了這間</b><span>屋主最後開價 <b>${W(N.lastAsk)} 萬</b></span><span class="flr">🔓 屋主心中底價 <b>${W(f)} 萬</b></span></div>`;
+  if (L.level) setTimeout(()=>levelResult(L, 0, head, negoDebrief(L, N)), 400);
+  else setTimeout(()=>popPanel(head, [['離開','red',()=>{ closeModal(); }]]), 400);
+}
+function cardEnd(md, L, N){ delete md.dataset.lock; { const hb = md.querySelector('#hint'); if (hb && (N.bust || N.gaveUp)) { hb.style.display=''; hb.textContent = N.bust ? '💥 買賣告吹' : '🚪 你放棄了這間'; } } ['#send','#acceptAsk'].forEach(q=>{ const b = md.querySelector(q); if (b) b.disabled = true; }); const q = md.querySelector('#quit'); if (q) q.textContent = '離開'; md._cards && md._cards.render(); }
+function cardBust(md, L, N, tried, floor, bubble){
+  N.done = true; N.bust = {tried, floor}; debSnap(L, N, 0, 'bust');
+  bubble('them', sayOne(L.agent ? ['【仲介】屋主一聽到這個數字就掛電話了……他說不賣了。','【仲介】不好意思，屋主說這個價差太多，他決定不賣了。'] : ['什麼？這個價格我怎麼可能賣！不用談了。','你這樣是在糟蹋我的房子，請回吧！','（站起來）我寧願不賣，也不會用這個價格賣。'], N));
+  bubble('sys', `💥 買賣告吹！價格壓到 ${W(tried)} 萬，低於屋主心中底價。`);
+  { const st = md.querySelector('.stage'); shakeFx(md); sfx('fail'); if (st){ const foes = st.querySelectorAll('.fig.foe'); const sl = foes[foes.length-1]; if (sl){ sl.dataset.lockExpr = '1'; setExpr(sl,'angry'); setTimeout(()=>sl.classList.add('leave'), 900); } } stageBanner(md, '💥 買賣告吹'); }
+  addLog(`${titleOf(L)}：價格壓過屋主底價，買賣告吹。`);
+  cardEnd(md, L, N);
+  const head = `<div class="lvbust"><b>💥 買賣告吹</b><span>你把價格壓到 <b>${W(tried)} 萬</b></span><span class="flr">🔓 屋主心中底價 <b>${W(floor)} 萬</b></span><small>低於底價 ${W(floor-tried)} 萬・見好就收，也是談判的一部分</small></div>`;
+  if (L.level) setTimeout(()=>levelResult(L, 0, head, negoDebrief(L, N)), 1500);
+  else { S.blocked[L.id] = S.t+3; L.nego = null; setTimeout(()=>popPanel(head + negoDebrief(L, N).replace(/<details class="deb" open>/g,'<details class="deb">'), [['離開','red',()=>{ closeModal(); }]]), 1500); }
+}
+function cardFloorHTML(L, price){
+  const N = L.nego; if (!N || !N.cards) return '';
+  const f = cardFloor(L, N);
+  return `<p class="floorrev">🔓 屋主心中底價 <b>${W(f)} 萬</b>${price>f ? `・還能再壓 ${W(price-f)} 萬` : '・剛好壓到底！'}</p>`;
+}
+
+// ---- 實價登錄參考（遊戲模擬）----
+function gameYM(){ const m0 = (S.start ? S.start.y*12 + S.start.m - 1 : 2026*12+9) + (S.t||0); return [Math.floor(m0/12), m0%12+1]; }
+function rrOn(){ const [y,m] = gameYM(); return y>2012 || (y===2012 && m>=8); }
+function realRef(L){ const v = valueOf(L); return {lo:Math.round(v*0.95/10000)*10000, hi:Math.round(v*1.04/10000)*10000, u:(v/10000/L.ping).toFixed(1), n:3 + hashN(L.id)%5}; }
+function realRefHTML(L){ if (!rrOn()) return ''; const r = realRef(L); return `<div class="rpref"><span>📊 實價登錄參考</span><b>${W(r.lo)}～${W(r.hi)} 萬</b><small>約 ${r.u} 萬/坪・近一年 ${r.n} 筆（模擬）</small></div>`; }
+function rprefInsert(md, L){ const side = md.querySelector('.nego .side'); if (!side || side.querySelector('.rpref')) return; const h = realRefHTML(L); if (!h) return; const anchor = side.querySelector('.radar') || side.querySelector('.gainbar') || side.querySelector('.arhead'); if (anchor) anchor.insertAdjacentHTML('afterend', h); else side.insertAdjacentHTML('afterbegin', h); }
+// ---- 賣屋、房貸：卡牌介面（沿用原本的判定）----
+function cardsOld(md, kind, state, idsFn, usedFn, showFn, mustFn){
+  const btnOf = id => md.querySelector(`.cmdpane button[data-t="${id}"]`);
+  const T = kind==='sell' ? SELL_T : BANK_T, catL = CMD_CATS[kind] || [];
+  const iconOf = id => { const c = catL.find(c=>c[3].includes(id)); return c ? c[1] : '💬'; };
+  const ui = cardsUI(md, {kind, state, deck:()=>idsFn().filter(id=>btnOf(id) && !usedFn(id)), make:id=>({id, rar:cardRar(kind,id), icon:iconOf(id), label:tLabel(T,id)}),
+    valid:h=>!usedFn(h.id) && !!btnOf(h.id), show:showFn,
+    inject:(hand)=>{ (mustFn ? mustFn() : []).forEach(id=>{ if (usedFn(id) || !btnOf(id) || hand.some(h=>h.id===id)) return; if (hand.length>=5){ let k = hand.findIndex(h=>h.rar==='N' && !h.pin); if (k<0) k = hand.findIndex(h=>!h.pin); if (k<0) return; hand.splice(k,1); } hand.push({id, rar:cardRar(kind,id), icon:iconOf(id), label:tLabel(T,id), pin:true}); }); },
+    play:(c)=>{ const b = btnOf(c.id); if (!b) return; md.dataset.rar = c.rar; b.click(); }});
+  md._cards = ui; return ui;
 }
 
 // ======================= 談判節奏：話術 → 動搖 → 出價 → 再話術 =======================
 
 function sellPhaseUI(md, B){
+  setTimeout(()=>{ md._cards && md._cards.refresh(); }, 0);
   const ph = B.done ? 'done' : (B.phase||'talk'); md._qoRefresh && md._qoRefresh(); md._updTurn && md._updTurn();
   { const ci = md.querySelector('#ctr'), ask0 = SALE_DEB && SALE_DEB.B===B ? SALE_DEB.ask : 0; const draw = () => { const tv = ci && parseFloat(ci.value) > 0 ? Math.round(parseFloat(ci.value)*10000) : 0; gapBoxUpdate(md, '你的開價', tv || B.lastCtr || ask0, !!tv, '買方目前出價', B.offer, false); };
     draw(); if (ci && !ci._gapB){ ci._gapB = 1; ci.addEventListener('input', draw); } }
   const p = SALE_DEB && SALE_DEB.B===B ? SALE_DEB.p : null;
   if (p) renderSugRow(md, ph==='talk' ? sellSug(p, B) : null, 's'+(B.round||0)+Object.keys(B.used||{}).length);
   if (p && ph==='offer') sellBids(md, p, B, SALE_DEB.ask);
-  ensureSkip(md, '🗣️ 暫不還價，追加話術', ()=>{ if (B.done || B.phase!=='offer') return; B.phase='talk'; B.tier=null; B.shook=false; B.crit=false; sfx('click'); sellPhaseUI(md, B); const hb=md.querySelector('#hint'); if (hb) hb.textContent='🗣️ 話術環節：選一招話術出招（下方有建議招式）。'; });
+  ensureSkip(md, '🗣️ 暫不還價，追加話術', ()=>{ if (B.done || B.phase!=='offer') return; B.phase='talk'; B.tier=null; B.shook=false; B.crit=false; sfx('click'); sellPhaseUI(md, B); const hb=md.querySelector('#hint'); if (hb) hb.textContent='🃏 出一張話術卡'; });
   md.classList.toggle('ph-talk', ph==='talk'); md.classList.toggle('ph-offer', ph==='offer');
   const c = md.querySelector('#ctr'); if (c){ c.disabled = ph==='talk'; if (ph==='talk') c.value=''; }
   md.querySelectorAll('.bigoff .qo button').forEach(b=>b.disabled = ph==='talk');
@@ -4859,7 +5215,7 @@ function negoPhaseUI(md, L, N){
   if (ph==='offer') buyBids(md, L, N);
   { const offI = md.querySelector('#off'); const draw = () => { const tv = offI && parseFloat(offI.value) > 0 ? Math.round(parseFloat(offI.value)*10000) : 0; gapBoxUpdate(md, '你的出價', tv || N.lastOffer || 0, !!tv, '屋主目前開價', N.lastAsk, true); };
     draw(); if (offI && !offI._gapB){ offI._gapB = 1; offI.addEventListener('input', draw); } }
-  ensureSkip(md, '🗣️ 暫不出價，追加話術', ()=>{ if (N.done || N.phase!=='offer') return; N.phase='talk'; N.tier=null; N.shook=false; N.crit=false; md.querySelector('#chat') && (()=>{ const d=document.createElement('div'); d.className='msg sys'; d.textContent='你決定先不出價，繼續用話術。'; md.querySelector('#chat').appendChild(d); })(); sfx('click'); md.querySelector('#send').click && negoPhaseUI(md, L, N); const hb=md.querySelector('#hint'); if (hb) hb.textContent='🗣️ 話術環節：選一招話術出招（下方有建議招式）。'; });
+  ensureSkip(md, '🗣️ 暫不出價，追加話術', ()=>{ if (N.done || N.phase!=='offer') return; N.phase='talk'; N.tier=null; N.shook=false; N.crit=false; md.querySelector('#chat') && (()=>{ const d=document.createElement('div'); d.className='msg sys'; d.textContent='你決定先不出價，繼續用話術。'; md.querySelector('#chat').appendChild(d); })(); sfx('click'); md.querySelector('#send').click && negoPhaseUI(md, L, N); const hb=md.querySelector('#hint'); if (hb) hb.textContent='🃏 出一張話術卡'; });
   const off = md.querySelector('#off'); if (off){ off.disabled = ph==='talk'; if (ph==='talk') off.value=''; }
   md.querySelectorAll('.qostrip button').forEach(b=>b.disabled = ph==='talk');
   const lab = md.querySelector('#offBox label'); if (lab) lab.textContent = ph==='talk' ? '🔒 出價（對方動搖後解鎖）' : '💰 出價環節：你的出價（萬）';
@@ -5565,15 +5921,13 @@ function openBankChat(deal, bank){
     const costs = buyCosts(price, amt, L, B.fee+condCost).reduce((s,x)=>s+x[1],0);
     const need = price - amt + costs;
     { const hb=md.querySelector('#hint'); if (hb){ const nd = price - amt + buyCosts(price, amt, L, B.fee+condCost).reduce((s,x)=>s+x[1],0);
-      hb.textContent = nd > S.cash ? `💸 現金還差 ${W(nd-S.cash)} 萬：試著爭取更高成數（財力證明、搭配保險、父母當保證人），或換一家銀行。`
-        : B.trust<35 ? '😟 行員對你的信任度偏低，先說明工作與收入穩定，不要一直重複要求。'
-        : '✅ 現金夠了！滿意就按「接受方案」前往簽約；想再壓低利率，可以用上面的話術或拿他行比價。'; } }
+      hb.textContent = nd > S.cash ? `💸 現金還差 ${W(nd-S.cash)} 萬：爭取更高成數` : B.trust<35 ? '😟 信任偏低：先證明實力' : '✅ 可以接受方案，或繼續壓利率'; } }
     { const [gh, gg] = bankGainHTML(B, amt); gainBar(md, gh, gg); }
     md.querySelector('#tNeed').innerHTML = `自備款＋稅費約 <b>${W(need)} 萬</b>　你的現金 ${W(S.cash)} 萬 ${need>S.cash?'<br><b style="color:var(--red)">現金不足！需要更高成數或更便宜的物件。</b>':''}`;
     deal.offers[bank.id] = {ltv:B.ltv, rate:B.rate, amt};
   };
   if (!B.hist.length){
-    const open = `您好，我是${bank.name}的${OFFICER[bank.id].name}，負責房貸業務。這件${L.type}我們鑑價是 ${W(B.appraisal)} 萬${B.appraisal<price?'，比成交價低一些，貸款會以鑑價計算':''}。以您的狀況，目前可以先給到 ${B.ltv}%，利率 ${B.rate.toFixed(2)}%，30 年期${jcicCount()>2?'。另外您近期聯徵查詢次數偏多，利率有稍微加碼':''}。您有什麼想談的嗎？`;
+    const open = `您好，我是${bank.name}的${OFFICER[bank.id].name}。鑑價 ${W(B.appraisal)} 萬${B.appraisal<price?'（比成交價低，以鑑價計算）':''}，目前可以給您成數 ${B.ltv}%、利率 ${B.rate.toFixed(2)}%、30 年${jcicCount()>2?'（聯徵次數偏多，利率稍有加碼）':''}。您有什麼想談的嗎？`;
     B.hist.push({who:'them',text: B.note ? open.replace('您有什麼想談的嗎？', B.note+'您有什麼想談的嗎？') : open});
   }
   B.hist.forEach(h=>bubble(h.who,h.text));
@@ -5593,6 +5947,8 @@ function openBankChat(deal, bank){
     const th=document.createElement('div'); th.className='msg sys'; th.textContent='行員正在試算……'; chat.appendChild(th);
     let r=null; if (aiOn && SAMPLE) r = await bankAI(deal,bank,B,C,text);
     if (!r) r = bankLocal(deal,bank,B,C,text);
+    { const rar = md.dataset.rar||''; delete md.dataset.rar; const f = RAR_SCALE[rar]||1;
+      if (f>1 && r && typeof r.rate==='number'){ if (r.rate < B.rate) r.rate = +(B.rate - (B.rate-r.rate)*f).toFixed(3); if (r.ltv > B.ltv) r.ltv = Math.round(B.ltv + (r.ltv-B.ltv)*f); if (r.trust > 0) r.trust = Math.round(r.trust*f); } }
     th.remove(); sb.disabled=false;
     const pre = {ltv:B.ltv, rate:B.rate, trust:B.trust};
     stageFx(md,'me','atkR');
@@ -5610,6 +5966,8 @@ function openBankChat(deal, bank){
   md.querySelector('#send').onclick=send;
   md.querySelector('#say').addEventListener('keydown', e=>{ if (e.key==='Enter' && (e.ctrlKey||e.metaKey)) send(); });
   battleize(md, 'bank', 'bank');
+  B.cards = B.cards || {hand:[], mull:2};
+  cardsOld(md, 'bank', B.cards, ()=>BANK_T.map(t=>t.id), id=>!!(B.used||{})[id], ()=>true, ()=>{ const D0 = L.level ? levelDef(L.level) : null; return D0 ? ({grace:['grace'], years:['longer'], noins:['noinsure','compare'], ltv:['guarantor','assets'], combo:['compare','guarantor'], rate:['compare']}[D0.metric]||[]) : []; });
 }
 
 // ======================= 公股 vs 民營：銀行特性 =======================
@@ -6202,7 +6560,7 @@ function openSell(pid){
   const md = modal(`<h2>出售房屋</h2><p class="sub">${esc(titleOf(p.L))}・目前估值約 ${W(v)} 萬・持有 ${S.t-p.boughtAt} 個月</p>
     <h3 style="margin:8px 0">銷售方式</h3><div class="modes">${Object.entries(SALE_MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${k===mode}"><b>${m.label}</b><small>${m.desc}</small></button>`).join('')}</div>
     <div class="two"><div>
-      <div class="field">開價（萬）<input type="number" id="ask" value="${Math.round(ask/10000)}" step="10"></div>
+      <div class="field">開價（萬）<input type="number" id="ask" value="${Math.round(ask/10000)}" step="10"></div>${realRefHTML(p.L)}
       <div class="field" id="feeWrap">賣方服務費：<b id="feeTxt"></b><input type="range" id="fee" min="1" max="4" step="0.5" value="${fee}"></div>
       <div class="field" id="monWrap">委託期間<select id="mon"><option value="3">3 個月</option><option value="6">6 個月</option></select></div>
       <p class="note" id="odds"></p>
@@ -6395,10 +6753,10 @@ function saleOffer(p){
   const upd = () => { sellPhaseUI(md, B); { const add = B.offer - offer0; gainBar(md, add>0 ? `🔺 買方已加價 <b>${W(add)} 萬</b><span class="gsave">${W(offer0)} → ${W(B.offer)} 萬（+${(add/offer0*100).toFixed(1)}%）</span>` : `🎯 買方出價 <b>${W(B.offer)} 萬</b>・還沒加價`, add>0); renderSellQ(md, p, B); }
     const mb=md.querySelector('#bMood'); mb.style.width=clamp(B.mood,0,100)+'%'; mb.style.background=B.mood>55?'var(--green)':B.mood>30?'#e0a31a':'var(--red)'; md.querySelector('#bOffer').textContent=W(B.offer)+' 萬'; { const so=md.querySelector('#stBo'); if (so){ so.textContent=W(B.offer)+' 萬'; const bm=md.querySelector('#stBm'); bm.style.width=clamp(B.mood,0,100)+'%'; bm.style.background=B.mood>55?'var(--green)':B.mood>30?'#e0a31a':'var(--red)'; } } md.querySelector('#acc').textContent=`接受 ${W(B.offer)} 萬成交`;
     const hb=md.querySelector('#hint'); if (hb){ const gap=s.ask-B.offer; let t='';
-      if (B.done) t=''; else if (B.pendingQ) t='❓ 買方剛問了你問題：點上方「💬 買方問你」的回應選項接話，誠實回答會加分。';
-      else if (B.mood<=30) t='😠 買方快沒耐心了！說明屋況優點或給點條件，不要一直重複同一句。';
-      else if ((B.phase||'talk')==='talk') t = `🗣️ 話術環節：買方出價 ${W(B.offer)} 萬。選一招話術出招（下方有建議），命中買方需求會觸發會心一擊！`;
-      else t = B.tier==='crit' ? `🔥 會心一擊！現在還價買方可能大幅加價（你開 ${W(s.ask)} 萬、買方 ${W(B.offer)} 萬）。` : B.tier==='hit' ? `💥 普通命中：這次還價買方會小幅加價（買方 ${W(B.offer)} 萬）。` : '😐 剛剛的話術沒效，這次還價買方加價機率很低。建議按「🗣️ 不還價，繼續話術」。';
+      if (B.done) t=''; else if (B.pendingQ) t='❓ 買方問你問題，點上方選項回答';
+      else if (B.mood<=30) t='😠 買方快沒耐心了';
+      else if ((B.phase||'talk')==='talk') t = '🃏 出一張話術卡';
+      else t = B.tier==='crit' ? '🔥 會心一擊！可以開高一點' : B.tier==='hit' ? '💥 命中：這次還價買方會小加' : '😐 沒命中：建議先追加話術';
       hb.textContent=t; hb.style.display=t?'':'none'; } };
   const end = (msg) => { B.done=true; delete md.dataset.lock; ['#send','#acc'].forEach(q=>md.querySelector(q).disabled=true); md.querySelector('#rej').textContent='離開'; if (msg) bubble('sys',msg); };
   // opening
@@ -6518,12 +6876,16 @@ function saleOffer(p){
     if (!B.done){
       if (sph==='talk'){
         const sdk = SALE_DEB && SALE_DEB.p && SALE_DEB.p.level ? lvDiff(levelDef(SALE_DEB.p.level)) : 2, skq = 1 + 0.22*(sdk-1);
-        let critH = B.critH; B.critH = null; let sBlocked = false;
+        let critH = B.critH; B.critH = null; let sBlocked = false; const critH0 = critH, rar = md.dataset.rar||''; delete md.dataset.rar;
         if (critH && Math.random() >= CRIT_CH[sdk]){ critH = null; sBlocked = true; }
         const sNow = Object.keys(B.used||{}).filter(k=>B.usedAt && B.usedAt[k]===B.round);
         const sCombo = findSellCombo(B, sNow); if (sCombo) critH = sCombo.then.find(x=>sNow.includes(x)) || sNow[0];
         B.comboSeen = B.comboSeen || {}; sNow.forEach(h=>{ B.comboSeen[h] = B.round; });
-        const hit = !!critH || sBlocked || (B.persuade - preP) >= 0.6*skq || ((B.persuade - preP) >= 0.3*skq && B.mood - preM >= 4);
+        let hit = !!critH || sBlocked || (B.persuade - preP) >= 0.6*skq || ((B.persuade - preP) >= 0.3*skq && B.mood - preM >= 4);
+        { const lastE = (B.tlog||[]).slice(-1)[0], dis = lastE && lastE.e==='dislike';
+          if (rar==='SSR' && !dis){ critH = critH || critH0 || sNow[0]; hit = true; }
+          else if (rar==='SR' && !dis){ hit = true; if (sBlocked && critH0) critH = critH0; }
+          else if (rar==='R' && !dis && !hit && Math.random()<0.5) hit = true; }
         B.phase='offer'; B.shook = hit; B.crit = !!critH;
         if (critH && sCombo){ B.tier='crit'; bubble('sys', `🔥 連段會心一擊！「${sCombo.name}」——${sCombo.desc} 下次還價買方可能大幅加價！`);
           setTimeout(()=>critFx(md, {combo:true, tac:sCombo.name, sub:sCombo.desc, tip:'🔥 連段成功！趁勢喊價，買方可能大幅加價', bonus:'下次還價：買方大幅加價'}), 380); }
@@ -6544,6 +6906,9 @@ function saleOffer(p){
   md.querySelector('#send').onclick = () => { md.querySelectorAll('.evcard').forEach(x=>x.remove()); const r0 = B.round; send(); if (B.round>r0 && !B.done){ tellSell(evc); evMaybe(evc); } };
   md.querySelector('#say').addEventListener('keydown', e=>{ if (e.key==='Enter' && (e.ctrlKey||e.metaKey)) send(); });
   battleize(md, 'sell', agent?'agency':'home');
+  B.cards = B.cards || {hand:[], mull:2};
+  cardsOld(md, 'sell', B.cards, ()=>SELL_T.map(t=>t.id), id=>!!(B.used||{})[id], ()=>!B.done && (B.phase||'talk')==='talk', ()=>(p.L.issues||[]).some(x=>SELL_DEFECTS.includes(x)) ? ['honest'] : []);
+  rprefInsert(md, p.L);
 }
 
 function completeSale(p, price){
@@ -7115,7 +7480,7 @@ function battleize(md, kind, scene){
   const GEN = {v:0}; let curIt = null;
   const FAST = () => { try{ return localStorage.getItem('intern-fastnarr')==='1'; }catch(e){ return false; } };
   const updTurn = () => { const talking = busy || queue.some(q=>q.kind!=='think'); md.classList.toggle('talking', talking); md.classList.toggle('myturn', !talking);
-    const tb = md.querySelector('.turnbadge'); if (tb) tb.textContent = talking ? '💬 對方說話中…（點對話框或「⏩ 略過」）' : (md.classList.contains('ph-offer') ? '💰 輪到你出價！' : '⚔️ 輪到你出招！'); };
+    const tb = md.querySelector('.turnbadge'); if (tb) tb.textContent = talking ? '💬 對方說話中…' : (md.classList.contains('ph-offer') ? '💰 輪到你出價！' : '⚔️ 輪到你出招！'); };
   md._updTurn = updTurn;
   const run = () => {
     if (busy || !queue.length){ updTurn(); return; } busy = true;
@@ -7173,6 +7538,9 @@ function battleize(md, kind, scene){
   // 玩家一開始操作，就略過剩下的對話動畫
   md.addEventListener('pointerdown', (e)=>{ if (e.target.closest && e.target.closest('.cmdpane button,.sugrow button,.qrow button,.qo button,#off,#ctr,#say')) flush(); }, true);
   setTimeout(updTurn, 50);
+  const noteChip = (text) => { const t = shortSys(text); if (!t) return; let w = st.querySelector('.ntwrap'); if (!w){ w = document.createElement('div'); w.className = 'ntwrap'; st.appendChild(w); }
+    const c = document.createElement('div'); c.className = 'ntchip'; c.textContent = t; w.appendChild(c); while (w.children.length > 2) w.firstChild.remove();
+    setTimeout(()=>c.classList.add('out'), 2800); setTimeout(()=>c.remove(), 3300); };
   const push = (node, instant) => {
     if (!node || !node.classList || !node.classList.contains('msg')) return;
     const kind = node.classList.contains('me') ? 'me' : node.classList.contains('them') ? 'them' : 'sys';
@@ -7180,6 +7548,7 @@ function battleize(md, kind, scene){
     const text = (node.firstChild && node.firstChild.nodeType===3 ? node.firstChild.textContent : node.textContent).trim();
     if (kind==='sys' && /正在思考|正在試算/.test(text)){ queue.push({kind:'think'}); run(); return; }
     if (!text && !offEl) return;
+    if (kind==='sys' && md.classList.contains('arena')){ if (!instant) noteChip(text); return; }
     queue.push({kind, text, off: offEl?offEl.textContent:'', instant}); run();
   };
   if (chat){
@@ -7453,7 +7822,7 @@ function titleScreen(){
       <div class="htext">
         <div class="tlogo"><div class="sale">售</div><div><h1>地產實習生</h1><p>THE PROPERTY INTERN</p></div></div>
         <h2 class="hq">這間房子，<br>你能<em>殺到多少</em>？</h2>
-        <p class="tsub">看屋・議價・談房貸・簽約交屋——<br class="mbr">買房前，先在這裡實習一次。</p>
+
         <div class="hchips"><span>🔍 看屋找瑕疵</span><span>💬 40+ 種議價話術</span><span>🏦 跟銀行談房貸</span><span>🎯 關卡挑戰</span></div>
         <div class="tbtns modes2">${modeCardsHTML()}</div>
         <p class="hfree">免費・不用下載・手機電腦都能玩　<button type="button" class="tslink" id="tsSetup">自訂開局</button></p>
@@ -8680,7 +9049,7 @@ const LEVELS_DEF = [
   {n:1, ch:'buy', icon:'🏚️', title:'老公寓的缺陷', sub:'用驗屋找到的問題殺價', tag:'入門', ck:'tp', dist:'文山區', road:'興隆路二段', type:'公寓', ping:28.6, age:38, floor:4, total:4, cond:46,
    issues:['漏水','壁癌','管線老舊'], report:['leak','mold','elec','pipe'], pers:'heir', agent:false, sellerName:'陳先生', askF:1.13, resAsk:0.915, stars:[0.95,0.92,0.885],
    brief:'38 年的老公寓，屋主陳先生是繼承來的，開價 {ask} 萬，比附近行情高了一截。我們已經幫你驗過屋，發現好幾個問題——全部都是你的籌碼！',
-   tips:['談判節奏：先用話術出招 → 屋主動搖 → 出價 → 再用話術','點紅色「屋況籌碼」說出缺陷和修繕費，最容易讓屋主動搖','動搖後馬上出價，屋主讓價會比較多；不要一次砍太多']},
+   tips:['先驗屋：每個瑕疵都會變成一張 SSR 卡','SSR 卡必定會心一擊，屋主讓價最多','看「底價感應」：快到底線就見好就收，按成交']},
   {n:2, ch:'buy', icon:'🍀', title:'撿到便宜了！', sub:'好標的・低價格', tag:'好標的', ck:'ty', dist:'中壢區', road:'環北路', type:'電梯大樓', ping:33.5, age:7, floor:8, total:15, cond:88,
    issues:[], report:[], pers:'rush', agent:true, sellerName:'謝先生', askF:0.93, resAsk:0.97, stars:[1.0,0.99,0.975], rival:'real', mood:80,
    brief:'屋主謝先生要移民，這間 7 年新的電梯大樓只開 {ask} 萬——比附近行情還低！好房子不等人，已經有另一組買方在看了。',
@@ -8808,7 +9177,7 @@ const LEVELS_DEF = [
   {n:34, ch:'special', icon:'🗨️', title:'超健談的屋主', sub:'新個性：聊著聊著就透露底線', tag:'技巧', ck:'tc', dist:'西屯區', road:'市政北二路', type:'電梯大樓', ping:34.2, age:12, floor:7, total:14, cond:72,
    issues:['壁癌'], report:['mold','elec'], pers:'chatty', agent:false, sellerName:'張大哥', askF:1.1, resAsk:0.92, stars:[0.955,0.926,0.893],
    brief:'張大哥是出了名的健談，一聊就停不下來。他開價 {ask} 萬，但閒聊之間常常會說溜嘴——多聽、多聊，再找機會出價。',
-   tips:['健談的屋主喜歡被稱讚、被信任，也喜歡你「不急」','催他、狠砍、作勢離開都會讓他不開心','動搖後馬上出價，讓價幅度最大']},
+   tips:['健談的屋主喜歡被稱讚、被信任，也喜歡你「不急」','催他、狠砍、作勢離開都會讓他不開心','看「底價感應」：快到底線就按成交']},
   {n:35, ch:'special', icon:'👔', title:'愛面子的屋主', sub:'新個性：嫌太直接他會翻臉', tag:'技巧', ck:'tn', dist:'東區', road:'東寧路', type:'華廈', ping:31.5, age:24, floor:5, total:8, cond:58,
    issues:['漏水'], report:['leak','elec'], pers:'vain', agent:false, sellerName:'劉先生', askF:1.12, resAsk:0.93, stars:[0.962,0.935,0.902],
    brief:'劉先生很在意面子，覺得自己的房子是整條街最好的。開價 {ask} 萬，但房子其實有漏水。怎麼講缺點又不讓他下不了台？',
@@ -8900,7 +9269,7 @@ const LEVELS_DEF = [
      o:[{t:'不點交、但最便宜的',r:'便宜往往代表處理成本高。'},{t:'點交、無人占用、產權單純的',ok:1},{t:'有很多人共有持分的',r:'持分共有問題複雜，新手不建議。'}]}
    ]}
 ];
-const ERAS = [[2008,9,'2008 金融海嘯','房價低點，資金最難找'],[2012,8,'2012 實價登錄上路','多頭中段'],[2016,1,'2016 房地合一','盤整期，議價空間大'],[2020,3,'2020 疫情資金潮','大多頭起點'],[2026,10,'2026 現在','信用管制下']];
+const ERAS = [[2012,8,'2012 實價登錄上路','行情開始透明，多頭中段'],[2016,1,'2016 房地合一','盤整期，議價空間大'],[2020,3,'2020 疫情資金潮','大多頭起點'],[2026,10,'2026 現在','信用管制下']];
 const LVP_KEY = 'intern-levels2';
 function lvProg(){ try{ return JSON.parse(localStorage.getItem(LVP_KEY)||'{}'); }catch(e){ return {}; } }
 function lvSetStars(n, st){ const p = lvProg(); if ((p[n]||0) < st){ p[n] = st; try{ localStorage.setItem(LVP_KEY, JSON.stringify(p)); }catch(e){} } }
@@ -8925,6 +9294,7 @@ function makeLevelListing(n){
   L.ask = Math.round(vRef*D.askF/10000)*10000;
   if (D.pers){ L.seller.pers = D.pers; L.seller.name = D.sellerName; L.seller.resF = (L.ask*(D.resAsk||0.92))/valueOf(L); if (D.mood) L.seller.mood = D.mood; }
   L.report = (D.report||[]).length ? inspectReport(L).filter(x=>D.report.includes(x.id) && x.st!=='ok') : null;
+  if (L.report && L.report.length && !D.trap && !D.kind){ L.reportHidden = L.report; L.report = null; }
   if (L.report) L.reportT = S.t+'-'+L.cond;
   S.seen[L.id] = {t:S.t, res:(L.report||[]).filter(x=>x.st==='bad').map(x=>({id:x.id, st:'bad'}))};
   S.listings = S.listings.filter(x=>!x.level);
@@ -9024,11 +9394,16 @@ function levelBrief(L, x){
   const txt = D.brief.replace('{ask}', W(x.ask||L.ask||0)).replace('{price}', W(x.price||0)).replace('{v}', W(x.v||0)).replace('{offer}', W(x.offer||0)).replace('{ltv}', x.ltv||'');
   popPanel(`<div class="lvbrief"><div class="lvtag">${D.icon} ${LV_CHS[D.ch]} ${lvIdx(D.n)}：${esc(D.title)}</div><span class="lvkind k-${D.tag}">${esc(D.tag)}</span>
     <p>${esc(txt)}</p>
+    ${!D.kind && !D.trap ? `<p class="lvcardrule">🃏 出牌讓屋主降價・<b>8 回合</b>內試探底價・壓過底價就告吹</p>` : ''}
+    ${L.reportHidden && !L.report ? `<div class="lvinsp"><span><b>🔍 要先驗屋嗎？</b><small>驗屋費約 ${NT(inspectFee(L))} 元・找到瑕疵就拿 <i class="rb r-SSR">SSR</i> 卡</small></span><button type="button" class="btn red" id="lvInsp">🔍 先驗屋</button></div>` : ''}
+    ${L.inspDone && list.length ? `<div class="lvssr">🎴 獲得 <i class="rb r-SSR">SSR</i> 卡 ×${list.length}</div>` : ''}
+    ${!D.kind && realRefHTML(L)}
     ${list.length?`<div class="lvdef"><b>🔍 驗屋報告（修繕約 ${W1(total)} 萬）</b>${list.map(y=>`<span class="${y.st}">${y.st==='bad'?'✗':'⚠'} ${esc(y.name)}${y.cost?`<small>${W1(y.cost)} 萬</small>`:''}</span>`).join('')}</div>`:''}
-    <div class="lvstar"><b>過關目標</b>${goal}</div><ol class="lvtips">${D.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${D.kind==='bank'?bankCmpHTML(false):''}
-    <p class="meta" style="margin:6px 0 0">本遊戲僅供學習模擬，人物與房價皆為虛構或近似值，不構成任何投資建議。<a href="#" id="lvDisc">完整免責聲明</a></p></div>`,
+    <div class="lvstar"><b>過關目標</b>${goal}</div><details class="lvtipd"><summary>💡 過關提示</summary><ol class="lvtips">${D.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>${D.kind==='bank'?bankCmpHTML(false):''}
+    <p class="meta lvdisc">人物、房價皆為虛構或近似值，僅供學習・<a href="#" id="lvDisc">免責聲明</a></p></div>`,
     [['開始！🔥','red big',()=>{}]]);
   const a = document.getElementById('lvDisc'); a && (a.onclick = e => { e.preventDefault(); document.querySelectorAll('.popov').forEach(y=>y.remove()); showDisclaimer(); });
+  const ib = document.getElementById('lvInsp'); ib && (ib.onclick = () => { L.report = L.reportHidden; delete L.reportHidden; L.inspDone = true; L.reportT = S.t+'-'+L.cond; save(); sfx('good'); levelBrief(L, x); const md = $('#md'); if (md && md._cards) md._cards.refresh(); });
 }
 function levelResult(L, st, headHTML, debHTML){
   const D = levelDef(L.level), next = lvNext(D.n);
@@ -9048,7 +9423,7 @@ function levelResult(L, st, headHTML, debHTML){
   const ov = popPanel(`<div class="lvclear"><div class="lvtag">${st?(st===3?'🏆 完美過關！':'🎉 過關！'):'😅 沒有過關'}</div>
     <div class="lvstars">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}" style="--i:${i}">★</i>`).join('')}</div>${headHTML}${daily}
     ${t1.i>t0.i?`<div class="newtitle">🎖️ 稱號升級：<b>${t1.ic} ${t1.t}</b></div>`:''}
-    ${kc?`<details class="kcard" ${st && innerHeight>=700?'open':''}><summary>💡 知識小卡：${esc(kc[1][0])}</summary><p>${esc(kc[1][1])}</p></details>`:''}
+    ${kc?`<details class="kcard"><summary>💡 知識小卡：${esc(kc[1][0])}</summary><p>${esc(kc[1][1])}</p></details>`:''}
     ${debHTML}<div class="lvshare"><button type="button" class="btn sm" id="lvShare">📸 分享成績圖</button></div></div>`, btns);
   const sb = ov.querySelector('#lvShare'); if (sb) sb.onclick = () => { sfx('click'); shareCard(D, st, headHTML); };
   return ov;
@@ -9060,7 +9435,7 @@ function levelClear(L, price){
     return;
   }
   const st = levelStars(L, price);
-  const head = `<div class="lvprice"><s>${W(L.ask)} 萬</s> → <b>${W(price)} 萬</b><span>省下 ${W(L.ask-price)} 萬（${((1-price/L.ask)*100).toFixed(1)}%）</span></div>
+  const head = `<div class="lvprice"><s>${W(L.ask)} 萬</s> → <b>${W(price)} 萬</b><span>省下 ${W(L.ask-price)} 萬（${((1-price/L.ask)*100).toFixed(1)}%）</span></div>${cardFloorHTML(L, price)}
     <p class="meta" style="text-align:center;margin:4px 0 8px">${st===3?'三顆星！你已經掌握這一關的訣竅了。':st===0?`成交價要 ≤ ${Wfl(L.ask*D.stars[0])} 萬才拿得到星星，再試一次吧！`:`再殺到 ${Wfl(L.ask*D.stars[st])} 萬以下，就能拿到 ${st+1} 顆星！`}</p>`;
   const md2 = $('#md'); const pop = () => levelResult(L, st, head, negoDebrief(L, L.nego));
   const hb = md2 && md2.querySelector('#hint');
@@ -9069,7 +9444,7 @@ function levelClear(L, price){
   const negoEl = md2 && md2.querySelector('.nego'); setTimeout(()=>{ if (negoEl && negoEl.isConnected) pop(); }, 1800);
 }
 function levelFail(L, N){
-  setTimeout(()=>levelResult(L, 0, `<p style="text-align:center">💥 殺太兇或話說太重，${esc(L.seller.name)}生氣離席了。別灰心，再來一次！</p>`, negoDebrief(L, N)), 1700);
+  setTimeout(()=>levelResult(L, 0, `<p style="text-align:center">💥 話說太重，${esc(L.seller.name)}生氣離席了。別灰心，再來一次！</p>${N.cards ? `<p class="floorrev">🔓 屋主心中底價 <b>${W(cardFloor(L,N))} 萬</b></p>` : ''}`, negoDebrief(L, N)), 1700);
 }
 function levelSnatched(L){
   setTimeout(()=>levelResult(L, 0, `<p style="text-align:center;font-size:16px"><b>😱 被別人買走了！</b></p><p class="meta" style="text-align:center">這間本來就比行情便宜，另一組買方動作比較快，先簽約了。<b>遇到好標的低價格，稍微議一下就要趕快成交</b>——砍太久反而會錯過。</p>`, ''), 1200);
@@ -9380,7 +9755,8 @@ function codexPage(tab){
   if (CX_TAB==='tac'){
     const cats = [['🏠 買屋',SELLER_T,'b'],['💰 賣屋',SELL_T,'s'],['🏦 房貸',BANK_T,'k']];
     head = `<div class="cxbars">${cats.map(([t,l,c])=>{ const g = l.filter(x=>o.t[c+':'+x.id]).length; return `<span><b>${t}</b><i class="cxbar"><i style="width:${Math.round(g/l.length*100)}%"></i></i><small>${g}/${l.length}</small></span>`; }).join('')}</div>`;
-    cats.forEach(([t,l,c])=>l.filter(x=>o.t[c+':'+x.id]).forEach(x=>items.push({h:`<b>${t.slice(0,2)} ${esc(x.label)}</b>`, on:1})));
+    cats.forEach(([t,l,c])=>l.filter(x=>o.t[c+':'+x.id]).forEach(x=>{ const rr = cardRar({b:'buy',s:'sell',k:'bank'}[c], x.id); items.push({h:`<b><i class="rb r-${rr}">${rr}</i> ${esc(x.label)}</b>`, on:1, r:RAR_ORDER.indexOf(rr)}); }));
+    items.sort((a,b)=>(b.r||0)-(a.r||0));
     if (!items.length) items.push({h:'<b>還沒用過話術</b><small>去關卡裡出招吧！</small>'});
     cls = 'sm';
   } else if (CX_TAB==='combo'){
@@ -9473,7 +9849,7 @@ function modeCardsHTML(){
   const P = lvProg(), tot = LEVELS_DEF.reduce((a,x)=>a+(P[x.n]||0),0), cur = activeCareer(), nSlots = Object.keys(careerSlots()).length + (cur?1:0);
   const cnt = ch => lvChapterList(ch).length;
   return `<button type="button" class="modecard lv" id="tsNew"><span class="mi">🎯</span><span class="mt"><b>實習關卡</b><small>${LEVELS_DEF.length} 關：買屋 ${cnt('buy')}・賣屋 ${cnt('sell')}・房貸 ${cnt('bank')}</small></span><span class="mp">⭐ ${tot} / ${LEVELS_DEF.length*3}</span></button>
-    <button type="button" class="modecard era" id="tsEra"><span class="mi">📜</span><span class="mt"><b>歷史實戰</b><small>回到 2008～2026，經營你的房產</small></span><span class="mp">${nSlots?`▶ ${nSlots} 個年代進行中`:`${ERAS.length} 個年代可選`}</span></button>`;
+    <button type="button" class="modecard era" id="tsEra"><span class="mi">📜</span><span class="mt"><b>歷史實戰</b><small>從 2012 實價登錄上路開始</small></span><span class="mp">${nSlots?`▶ ${nSlots} 個年代進行中`:`${ERAS.length} 個年代可選`}</span></button>`;
 }
 function updModeBtn(){ const b = $('#lvBtn'); if (!b) return; const lv = S && S.levelOnly; const h = lv ? '<span class="tic">📜</span>歷史實戰' : '<span class="tic">🎯</span>實習關卡'; if (b.innerHTML!==h) b.innerHTML = h; }
 function hubTop(active){
@@ -9615,9 +9991,9 @@ function setup(first){
     </div><div class="fo2">
     <p style="margin:14px 0 6px">選擇開始的時間點（房價、利率、信用管制與稅制都會依當時的狀況變化）：</p>
     <p class="note" style="margin:0 0 8px">本軟體製作於 2026 年 9 月。之前的房價為參考實價登錄與房價指數整理的近似值；遊戲時間超過 2026 年 10 月後，房價、利率與新聞改為<b>軟體隨機模擬推估</b>，不代表未來一定會漲或跌，請勿作為投資判斷。</p>
-    <div class="row"><select id="sy">${Array.from({length:19},(_,i)=>2008+i).map(y=>`<option ${y===2026?'selected':''}>${y}</option>`).join('')}</select> 年
+    <div class="row"><select id="sy">${Array.from({length:15},(_,i)=>2012+i).map(y=>`<option ${y===2026?'selected':''}>${y}</option>`).join('')}</select> 年
       <select id="sm">${Array.from({length:12},(_,i)=>i+1).map(m=>`<option ${m===10?'selected':''}>${m}</option>`).join('')}</select> 月</div>
-    <div class="modes" style="margin-top:8px" id="eraPick">${[[2008,9,'金融海嘯','房價低點'],[2012,8,'實價登錄上路','多頭中段'],[2016,1,'房地合一','盤整期'],[2020,3,'疫情資金潮','大多頭起點'],[2026,10,'現在','信用管制下']].map(([y,m,a,b])=>`<button class="mode" data-y="${y}" data-m="${m}"><b>${y}/${m} ${a}</b><small>${b}</small></button>`).join('')}</div>
+    <div class="modes" style="margin-top:8px" id="eraPick">${[[2012,8,'實價登錄上路','多頭中段'],[2016,1,'房地合一','盤整期'],[2020,3,'疫情資金潮','大多頭起點'],[2026,10,'現在','信用管制下']].map(([y,m,a,b])=>`<button class="mode" data-y="${y}" data-m="${m}"><b>${y}/${m} ${a}</b><small>${b}</small></button>`).join('')}</div>
     </div></div>
     <details class="note"><summary><b>玩法說明（點開看）</b></summary>1. 在「看房市場」切換台北、台中、高雄與各行政區，查看實價行情與地圖。<br>2. 先看屋了解屋況與屋主個性，再用各種話術議價；小心惹毛屋主，也要識破屋主與仲介的話術。<br>3. 找銀行談房貸：成數、利率、寬限期都能談，但要遵守央行規定與負債比。<br>4. 買到房子後可以自住、出租、裝修改造，再選擇自售或委託仲介賣出。<br>5. 按「下個月」推進時間，房價、利率與新聞都會變動。<br>遇到不懂的名詞，點一下有虛線的字就能看解釋，或打開右上角的「📖 小辭典」。</details>
     <p class="meta">${inClaude?'在 Claude 中開啟時，議價與銀行面談可使用 AI 對談，自由輸入任何話術（首次使用會詢問授權）。':'目前為經典對談模式：系統會從你輸入的文字判斷話術。'}遊戲進度會自動存在這個瀏覽器。${first?'':'<b>重新開始會清除目前進度。</b>'}</p>
